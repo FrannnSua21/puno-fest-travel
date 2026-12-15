@@ -44,7 +44,7 @@ double distanceToRoute(GeoPoint p, List<GeoPoint> path) {
   }
   return math.sqrt(best);
 }
-
+//geopoint
 double pathLength(List<GeoPoint> path) {
   double total = 0;
   for (int i = 1; i < path.length; i++) {
