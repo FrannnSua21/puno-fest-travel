@@ -41,7 +41,7 @@ El plan establece una respuesta coordinada para proteger a las personas y la inf
 
 El plan considera confidencialidad, integridad y disponibilidad. La indisponibilidad no es el único impacto: una alteración de avisos, expedientes, notas, identidades o datos personales también puede ser crítica.
 
-## 2. Alcance y exclusiones
+## 2. Alcance y exclusiones...
 
 ### 2.1 En alcance
 
