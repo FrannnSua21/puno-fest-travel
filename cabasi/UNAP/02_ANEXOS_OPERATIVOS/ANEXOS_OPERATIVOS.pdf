@@ -1,0 +1,518 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 4831 >>
+stream
+BT
+/F1 8 Tf
+48 815 Td
+(UNAP | Propuesta de contingencia ciberseguridad) Tj
+ET
+BT
+/F2 15 Tf
+48 785 Td
+(Anexos operativos — Plantillas para validación institucional) Tj
+ET
+BT
+/F2 13 Tf
+48 753 Td (Anexo A — ficha de servicio y continuidad \(plantilla\)) Tj
+ET
+BT
+/F1 9 Tf
+48 730 Td (**Instrucción:** completar y validar con dueño funcional, OTI, seguridad, privacidad y) Tj
+ET
+BT
+/F1 9 Tf
+48 718 Td (proveedor según corresponda. No incluir secretos, contraseñas, tokens, llaves ni) Tj
+ET
+BT
+/F1 9 Tf
+48 706 Td (configuración sensible. Una ficha por servicio o componente con propietario independiente.) Tj
+ET
+BT
+/F1 8 Tf
+48 688 Td (Campo   |   Valor por completar / validación) Tj
+ET
+BT
+/F1 8 Tf
+48 678 Td (---  |  ---) Tj
+ET
+BT
+/F1 8 Tf
+48 668 Td (Nombre interno del servicio) Tj
+ET
+BT
+/F1 8 Tf
+48 658 Td (URL / punto de entrada público) Tj
+ET
+BT
+/F1 8 Tf
+48 648 Td (Dueño funcional y suplente) Tj
+ET
+BT
+/F1 8 Tf
+48 638 Td (Responsable técnico y suplente) Tj
+ET
+BT
+/F1 8 Tf
+48 628 Td (Propósito y procesos soportados) Tj
+ET
+BT
+/F1 8 Tf
+48 618 Td (Categorías de información y privacidad) Tj
+ET
+BT
+/F1 8 Tf
+48 608 Td (Usuarios/grupos afectados) Tj
+ET
+BT
+/F1 8 Tf
+48 598 Td (Periodos de mayor impacto) Tj
+ET
+BT
+/F1 8 Tf
+48 588 Td (Impacto de confidencialidad / integridad / disponibilidad) Tj
+ET
+BT
+/F1 8 Tf
+48 578 Td (Criticidad aprobada y autoridad) Tj
+ET
+BT
+/F1 8 Tf
+48 568 Td (Dependencias confirmadas \(identidad, DNS, red, aplicación, datos\)) Tj
+ET
+BT
+/F1 8 Tf
+48 558 Td (Proveedor/contrato y contacto contractual validado) Tj
+ET
+BT
+/F1 8 Tf
+48 548 Td (Alternativa académica/administrativa aprobada) Tj
+ET
+BT
+/F1 8 Tf
+48 538 Td (RTO aprobado) Tj
+ET
+BT
+/F1 8 Tf
+48 528 Td (RPO aprobado) Tj
+ET
+BT
+/F1 8 Tf
+48 518 Td (Copias: responsable, retención y última restauración verificada) Tj
+ET
+BT
+/F1 8 Tf
+48 508 Td (Método aprobado para validar integridad y conciliación) Tj
+ET
+BT
+/F1 8 Tf
+48 498 Td (Canal de reporte primario / alternativo \(solo contactos vigentes\)) Tj
+ET
+BT
+/F1 8 Tf
+48 488 Td (Fecha de revisión / aprobador / evidencia) Tj
+ET
+BT
+/F2 11 Tf
+48 470 Td (Evaluación rápida de impacto) Tj
+ET
+BT
+/F1 8 Tf
+48 449 Td (Pregunta   |   Respuesta / evidencia) Tj
+ET
+BT
+/F1 8 Tf
+48 439 Td (---  |  ---) Tj
+ET
+BT
+/F1 8 Tf
+48 429 Td (¿La interrupción afecta matrícula, notas, trámites oficiales, pagos, identidad o docencia?) Tj
+ET
+BT
+/F1 8 Tf
+48 419 Td (¿Una alteración puede producir decisiones académicas/administrativas incorrectas?) Tj
+ET
+BT
+/F1 8 Tf
+48 409 Td (¿Hay datos personales u otra información protegida?) Tj
+ET
+BT
+/F1 8 Tf
+48 399 Td (¿Existe alternativa manual autorizada y probada?) Tj
+ET
+BT
+/F1 8 Tf
+48 389 Td (¿Qué dependencia única puede impedir la recuperación?) Tj
+ET
+BT
+/F1 8 Tf
+48 379 Td (¿Qué evidencia demuestra restauración y aceptación funcional?) Tj
+ET
+BT
+/F2 13 Tf
+48 354 Td (Anexo B — bitácora de incidente y cadena de decisiones) Tj
+ET
+BT
+/F1 9 Tf
+48 331 Td (**Clasificación:** uso institucional restringido según política aplicable. Abrir un) Tj
+ET
+BT
+/F1 9 Tf
+48 319 Td (registro por incidente. No incorporar secretos de autenticación ni datos personales) Tj
+ET
+BT
+/F1 9 Tf
+48 307 Td (innecesarios.) Tj
+ET
+BT
+/F1 8 Tf
+48 289 Td (Campo   |   Registro) Tj
+ET
+BT
+/F1 8 Tf
+48 279 Td (---  |  ---) Tj
+ET
+BT
+/F1 8 Tf
+48 269 Td (ID del incidente) Tj
+ET
+BT
+/F1 8 Tf
+48 259 Td (Fecha/hora de recepción y zona horaria) Tj
+ET
+BT
+/F1 8 Tf
+48 249 Td (Reportante / unidad / canal \(restringir datos personales\)) Tj
+ET
+BT
+/F1 8 Tf
+48 239 Td (Servicio\(s\) afectado\(s\), confirmados vs. por confirmar) Tj
+ET
+BT
+/F1 8 Tf
+48 229 Td (Síntoma/hecho observable) Tj
+ET
+BT
+/F1 8 Tf
+48 219 Td (Confidencialidad / integridad / disponibilidad afectada) Tj
+ET
+BT
+/F1 8 Tf
+48 209 Td (Datos o grupos posiblemente afectados, con minimización) Tj
+ET
+BT
+/F1 8 Tf
+48 199 Td (Nivel asignado / fundamento / autoridad) Tj
+ET
+BT
+/F1 8 Tf
+48 189 Td (Coordinador / dueño funcional / líder técnico) Tj
+ET
+BT
+/F1 8 Tf
+48 179 Td (Proveedor notificado por canal contractual validado) Tj
+ET
+BT
+/F1 8 Tf
+48 169 Td (Decisiones, hora, aprobador, motivo y efecto esperado) Tj
+ET
+BT
+/F1 8 Tf
+48 159 Td (Evidencia preservada, custodio y transferencias) Tj
+ET
+BT
+/F1 8 Tf
+48 149 Td (Alternativa activada / aprobación / reconciliación) Tj
+ET
+BT
+/F1 8 Tf
+48 139 Td (Asesoría jurídica/privacidad consultada) Tj
+ET
+BT
+/F1 8 Tf
+48 129 Td (Decisión y fundamento de notificación) Tj
+ET
+BT
+/F1 8 Tf
+48 119 Td (Mensaje institucional, aprobador, canal y hora) Tj
+ET
+BT
+/F1 8 Tf
+48 109 Td (Recuperación, pruebas y aceptación funcional) Tj
+ET
+BT
+/F1 8 Tf
+48 99 Td (Riesgo residual / responsable / fecha) Tj
+ET
+BT
+/F1 8 Tf
+48 89 Td (Cierre / autoridad / revisión posterior / acciones) Tj
+ET
+BT
+/F2 11 Tf
+48 71 Td (Línea de tiempo) Tj
+ET
+BT
+/F1 8 Tf
+48 28 Td (Borrador académico — validar y aprobar antes de uso operativo) Tj
+ET
+BT
+/F1 8 Tf
+540 28 Td (1) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 4418 >>
+stream
+BT
+/F1 8 Tf
+48 815 Td
+(UNAP | Propuesta de contingencia ciberseguridad) Tj
+ET
+BT
+/F2 15 Tf
+48 785 Td
+(Anexos operativos — Plantillas para validación institucional) Tj
+ET
+BT
+/F1 8 Tf
+48 756 Td (Fecha/hora   |   Hecho \(no hipótesis\)   |   Fuente   |   Decisión/acción   |   Responsable) Tj
+ET
+BT
+/F1 8 Tf
+48 746 Td (|   Evidencia/custodia) Tj
+ET
+BT
+/F1 8 Tf
+48 736 Td (---  |  ---  |  ---  |  ---  |  ---  |  ---) Tj
+ET
+BT
+/F1 8 Tf
+48 726 Td () Tj
+ET
+BT
+/F1 8 Tf
+48 716 Td () Tj
+ET
+BT
+/F1 8 Tf
+48 706 Td () Tj
+ET
+BT
+/F2 11 Tf
+48 688 Td (Notas de custodia) Tj
+ET
+BT
+/F1 9 Tf
+48 667 Td (• Guardar evidencias en repositorio aprobado y con acceso limitado.) Tj
+ET
+BT
+/F1 9 Tf
+48 655 Td (• Documentar método de obtención y transferencias conforme a procedimiento interno.) Tj
+ET
+BT
+/F1 9 Tf
+48 643 Td (• Evitar reenviar adjuntos, registros o datos personales en correo de distribución amplia.) Tj
+ET
+BT
+/F1 9 Tf
+48 631 Td (• La preservación y análisis deben realizarlos responsables autorizados.) Tj
+ET
+BT
+/F2 13 Tf
+48 604 Td (Anexo C — ejercicio de mesa y revisión posterior) Tj
+ET
+BT
+/F2 11 Tf
+48 579 Td (Escenario propuesto) Tj
+ET
+BT
+/F1 9 Tf
+48 558 Td (En un periodo académico de alta demanda, usuarios reportan que Campus Virtual no está) Tj
+ET
+BT
+/F1 9 Tf
+48 546 Td (disponible. Después, un área reporta que no puede acceder a Intranet. Un proveedor) Tj
+ET
+BT
+/F1 9 Tf
+48 534 Td (confirma una degradación parcial, pero aún no se sabe si los servicios comparten) Tj
+ET
+BT
+/F1 9 Tf
+48 522 Td (infraestructura. En paralelo llega un reporte de que una cuenta de publicación pudo usarse) Tj
+ET
+BT
+/F1 9 Tf
+48 510 Td (sin autorización. No hay confirmación de exposición de datos.) Tj
+ET
+BT
+/F1 9 Tf
+48 492 Td (El ejercicio es de conversación: no escanear, acceder, cambiar contraseñas de producción,) Tj
+ET
+BT
+/F1 9 Tf
+48 480 Td (crear cuentas, enviar mensajes reales ni usar datos personales. Facilitador: designar) Tj
+ET
+BT
+/F1 9 Tf
+48 468 Td (responsable. Participantes: coordinación, OTI, dueño funcional, seguridad, comunicaciones,) Tj
+ET
+BT
+/F1 9 Tf
+48 456 Td (asesoría jurídica/privacidad y proveedor simulado.) Tj
+ET
+BT
+/F2 11 Tf
+48 436 Td (Preguntas del ejercicio) Tj
+ET
+BT
+/F1 9 Tf
+48 415 Td (1. ¿Quién recibe el aviso y qué canal alternativo se usa si el correo o Intranet no está) Tj
+ET
+BT
+/F1 9 Tf
+48 403 Td (disponible?) Tj
+ET
+BT
+/F1 9 Tf
+48 391 Td (2. ¿Quién convoca y determina el nivel? ¿Qué hechos hacen escalar?) Tj
+ET
+BT
+/F1 9 Tf
+48 379 Td (3. ¿Qué evidencia mínima se registra sin pedir credenciales o capturas con datos) Tj
+ET
+BT
+/F1 9 Tf
+48 367 Td (personales?) Tj
+ET
+BT
+/F1 9 Tf
+48 355 Td (4. ¿Cómo se separan el hecho, la hipótesis y la información del proveedor?) Tj
+ET
+BT
+/F1 9 Tf
+48 343 Td (5. ¿Quién decide la contención y quién valida el impacto académico?) Tj
+ET
+BT
+/F1 9 Tf
+48 331 Td (6. ¿Qué alternativa manual fue aprobada y cómo evita cuentas compartidas o exposición de) Tj
+ET
+BT
+/F1 9 Tf
+48 319 Td (datos?) Tj
+ET
+BT
+/F1 9 Tf
+48 307 Td (7. ¿Quién evalúa obligaciones sobre datos personales y eventuales avisos?) Tj
+ET
+BT
+/F1 9 Tf
+48 295 Td (8. ¿Qué criterios debe cumplir la restauración antes de que el dueño acepte el servicio?) Tj
+ET
+BT
+/F1 9 Tf
+48 283 Td (9. ¿Cómo se comunica el estado sin divulgar detalles sensibles ni especular?) Tj
+ET
+BT
+/F1 9 Tf
+48 271 Td (10. ¿Qué registro y decisión habilitan volver a operación normal?) Tj
+ET
+BT
+/F2 11 Tf
+48 251 Td (Evaluación posterior) Tj
+ET
+BT
+/F1 8 Tf
+48 230 Td (Hallazgo   |   Riesgo/impacto   |   Acción correctiva   |   Responsable   |   Fecha) Tj
+ET
+BT
+/F1 8 Tf
+48 220 Td (objetivo   |   Evidencia de cierre) Tj
+ET
+BT
+/F1 8 Tf
+48 210 Td (---  |  ---  |  ---  |  ---  |  ---  |  ---) Tj
+ET
+BT
+/F1 8 Tf
+48 200 Td () Tj
+ET
+BT
+/F1 8 Tf
+48 190 Td () Tj
+ET
+BT
+/F1 8 Tf
+48 180 Td () Tj
+ET
+BT
+/F2 11 Tf
+48 162 Td (Criterios para repetir el ejercicio) Tj
+ET
+BT
+/F1 9 Tf
+48 141 Td (• Se completaron canales y suplentes verificados.) Tj
+ET
+BT
+/F1 9 Tf
+48 129 Td (• Se probó acceso a procedimientos fuera de línea.) Tj
+ET
+BT
+/F1 9 Tf
+48 117 Td (• Los dueños confirmaron prioridades, alternativas y reconciliación.) Tj
+ET
+BT
+/F1 9 Tf
+48 105 Td (• Asesoría jurídica/privacidad revisó el flujo de escalamiento.) Tj
+ET
+BT
+/F1 9 Tf
+48 93 Td (• Las acciones correctivas críticas se cerraron o tienen excepción aprobada.) Tj
+ET
+BT
+/F1 8 Tf
+48 28 Td (Borrador académico — validar y aprobar antes de uso operativo) Tj
+ET
+BT
+/F1 8 Tf
+540 28 Td (2) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000005209 00000 n 
+0000005345 00000 n 
+0000009815 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+9951
+%%EOF

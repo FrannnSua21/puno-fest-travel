@@ -1,0 +1,128 @@
+Quiero que analices COMPLETAMENTE el PDF que te estoy proporcionando y, a partir de su contenido, generes un archivo ZIP que contenga todo el material utilizado para desarrollar el documento.
+
+**IMPORTANTE: No quiero únicamente un resumen del PDF. Quiero un paquete completo, organizado y documentado que me permita identificar, localizar, consultar y verificar cada elemento utilizado en el trabajo.**
+
+### 1. Identificación de todos los elementos utilizados
+Examina el PDF página por página e identifica:
+
+- Todas las leyes, normas, decretos legislativos, decretos supremos y resoluciones mencionadas.
+- Artículos, incisos y disposiciones legales citadas.
+- Reglamentos y directivas utilizados.
+- Instituciones, organismos públicos y entidades mencionadas.
+- Fuentes bibliográficas, documentos técnicos e investigaciones.
+- Datos estadísticos, tablas, gráficos y anexos.
+- Enlaces, páginas web y plataformas oficiales consultadas.
+- Cualquier otro documento o recurso que haya servido como fundamento del contenido.
+
+### 2. Recopilación de las leyes y documentos legales
+Quiero que identifiques cada norma utilizada y prepares una documentación individual que contenga:
+
+- Nombre completo de la norma.
+- Número de ley, decreto o resolución.
+- Fecha de publicación.
+- Institución que la emitió.
+- Artículos específicos utilizados en el PDF.
+- Explicación sencilla de qué establece la norma.
+- Para qué parte del trabajo se utilizó.
+- Enlace directo a la fuente oficial donde se puede consultar.
+- Estado de vigencia, únicamente si puedes verificarlo en una fuente oficial.
+
+Cuando sea posible, incluye el PDF oficial completo de cada norma dentro del ZIP. Si no puedes descargarlo, incluye su enlace oficial y explica dónde encontrarlo.
+
+**No inventes leyes, artículos, referencias ni enlaces.** Si una referencia no puede verificarse, indícalo expresamente.
+
+### 3. Organización del archivo ZIP
+
+Organiza todos los archivos con una estructura profesional y fácil de entender, por ejemplo:
+
+PROYECTO_DOCUMENTACION_COMPLETA/
+│
+├── 00_LEEME/
+│   ├── README_GENERAL.pdf
+│   └── README_GENERAL.md
+│
+├── 01_DOCUMENTO_ORIGINAL/
+│   └── documento_original.pdf
+│
+├── 02_LEYES_Y_NORMATIVAS/
+│   ├── Ley_001.pdf
+│   ├── Ley_002.pdf
+│   ├── Decretos/
+│   ├── Resoluciones/
+│   └── INDICE_DE_NORMAS.xlsx
+│
+├── 03_REGLAMENTOS_Y_DIRECTIVAS/
+│   └── documentos correspondientes
+│
+├── 04_FUENTES_BIBLIOGRAFICAS/
+│   └── libros_articulos_investigaciones
+│
+├── 05_INSTITUCIONES_Y_FUENTES_OFICIALES/
+│   └── enlaces_y_documentacion
+│
+├── 06_DATOS_TABLAS_Y_ANEXOS/
+│   └── archivos utilizados
+│
+├── 07_REFERENCIAS_Y_ENLACES/
+│   ├── REFERENCIAS_COMPLETAS.pdf
+│   └── ENLACES_OFICIALES.md
+│
+└── 08_INVENTARIO_GENERAL/
+    ├── INVENTARIO_DE_ARCHIVOS.xlsx
+    └── MAPA_DE_CONTENIDOS.pdf
+
+Puedes modificar esta estructura si encuentras una organización mejor.
+
+### 4. README GENERAL (MUY IMPORTANTE)
+
+Crea un documento README que explique absolutamente todo lo incluido en el ZIP:
+
+- Qué contiene cada carpeta.
+- Qué es cada archivo.
+- Para qué sirve cada documento.
+- De dónde se obtuvo.
+- Qué páginas del PDF original están relacionadas con él.
+- Qué leyes respaldan cada sección del trabajo.
+- Dónde se puede consultar cada fuente.
+- Qué documentos son oficiales y cuáles son fuentes secundarias.
+- Qué elementos no pudieron localizarse o verificarse.
+
+Quiero que cualquier persona pueda abrir el ZIP y entender cómo está construido el trabajo sin tener que investigar desde cero.
+
+### 5. Matriz de trazabilidad
+
+Crea una tabla que relacione el contenido del PDF original con sus fuentes:
+
+| Página del PDF | Tema o contenido | Ley o documento utilizado | Artículo | Fuente oficial | Archivo dentro del ZIP |
+|---|---|---|---|---|---|
+
+Incluye todas las referencias que puedas identificar.
+
+### 6. Verificación y control de calidad
+
+Antes de generar el ZIP:
+
+1. Comprueba que las fuentes realmente existan.
+2. Verifica que los enlaces funcionen.
+3. Comprueba que los artículos citados correspondan a las normas indicadas.
+4. Evita documentos duplicados.
+5. Identifica las fuentes que no se pudieron verificar.
+6. No presentes documentos relacionados como si necesariamente hubieran sido utilizados.
+7. Diferencia claramente entre fuentes expresamente citadas y fuentes adicionales que hayas localizado.
+
+### 7. ENTREGA FINAL
+
+Quiero recibir:
+
+1. Un archivo ZIP descargable con toda la documentación organizada.
+2. El README general.
+3. El inventario completo de archivos.
+4. La matriz de trazabilidad.
+5. La documentación de todas las leyes y normas identificadas.
+6. Una lista de los elementos que no pudieron conseguirse y sus respectivos enlaces de consulta.
+
+**OBJETIVO FINAL:** Quiero tener un expediente documental completo del PDF original. Es decir, que pueda abrir el ZIP, encontrar cada ley, norma, artículo, documento y referencia utilizada, saber exactamente para qué se utilizó y conocer su ubicación o fuente oficial.
+
+No te limites a decirme qué documentos debería buscar: recopila y genera los archivos que realmente puedas conseguir. Si algo no está disponible, déjalo documentado claramente.
+
+Al terminar, proporciona el ZIP completo y verifica que se pueda abrir correctamente.

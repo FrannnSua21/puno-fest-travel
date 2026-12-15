@@ -1,0 +1,210 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 3748 >>
+stream
+BT
+/F1 8 Tf
+48 815 Td
+(UNAP | Propuesta de contingencia ciberseguridad) Tj
+ET
+BT
+/F2 15 Tf
+48 785 Td
+(Resumen ejecutivo — Plan de contingencia de ciberseguridad UNAP) Tj
+ET
+BT
+/F2 13 Tf
+48 753 Td (Propuesta académica basada en el PDF original CABACI) Tj
+ET
+BT
+/F2 11 Tf
+48 728 Td (Qué es este documento) Tj
+ET
+BT
+/F1 9 Tf
+48 713 Td (Plan defensivo propuesto para coordinar incidentes de ciberseguridad y sostener o) Tj
+ET
+BT
+/F1 9 Tf
+48 701 Td (recuperar servicios universitarios. No es un plan oficial aprobado por la UNAP.) Tj
+ET
+BT
+/F2 11 Tf
+48 681 Td (Base del plan) Tj
+ET
+BT
+/F1 9 Tf
+48 666 Td (Se deriva del PDF CABACI original: identifica activos y servicios a validar, evalúa) Tj
+ET
+BT
+/F1 9 Tf
+48 654 Td (impacto sobre docencia y trámites, recomienda respaldos protegidos y probados, define) Tj
+ET
+BT
+/F1 9 Tf
+48 642 Td (responsabilidades y escalamiento, revisa riesgos y proveedores, y propone implementación y) Tj
+ET
+BT
+/F1 9 Tf
+48 630 Td (mejora.) Tj
+ET
+BT
+/F2 11 Tf
+48 610 Td (Proceso propuesto) Tj
+ET
+BT
+/F1 9 Tf
+48 595 Td (Preparar; recibir y registrar; clasificar niveles 0-3; coordinar roles; contener de forma) Tj
+ET
+BT
+/F1 9 Tf
+48 583 Td (autorizada; recuperar desde copias verificadas; validar con el dueño del servicio;) Tj
+ET
+BT
+/F1 9 Tf
+48 571 Td (comunicar; cerrar y corregir.) Tj
+ET
+BT
+/F2 11 Tf
+48 551 Td (Escenarios cubiertos) Tj
+ET
+BT
+/F1 9 Tf
+48 536 Td (Indisponibilidad/alteración del portal; cuenta privilegiada; malware o pérdida/cifrado;) Tj
+ET
+BT
+/F1 9 Tf
+48 524 Td (fallo de proveedor/conectividad; sospecha de exposición de datos personales;) Tj
+ET
+BT
+/F1 9 Tf
+48 512 Td (inconsistencias de matrícula/notas/expedientes.) Tj
+ET
+BT
+/F2 11 Tf
+48 492 Td (Identificación de amenazas y riesgos) Tj
+ET
+BT
+/F1 9 Tf
+48 477 Td (Se añadieron dos alertas oficiales del Centro Nacional de Seguridad Digital \(PCM\), N.°) Tj
+ET
+BT
+/F1 9 Tf
+48 465 Td (221-2026 y 220-2026. La evaluación de probabilidad y riesgo para la UNAP queda pendiente) Tj
+ET
+BT
+/F1 9 Tf
+48 453 Td (de confirmar inventario, versiones y exposición; estas alertas no prueban que la UNAP use) Tj
+ET
+BT
+/F1 9 Tf
+48 441 Td (los productos mencionados ni haya sufrido ataques.) Tj
+ET
+BT
+/F2 11 Tf
+48 421 Td (Dónde está) Tj
+ET
+BT
+/F1 9 Tf
+48 406 Td (Síntesis PDF/Markdown y matriz de evaluación en 07_AMENAZAS_Y_RIESGOS; fuentes oficiales) Tj
+ET
+BT
+/F1 9 Tf
+48 394 Td (PDF en la misma carpeta.) Tj
+ET
+BT
+/F2 11 Tf
+48 374 Td (Evidencia institucional complementaria) Tj
+ET
+BT
+/F1 9 Tf
+48 359 Td (La R.R. 0538-2024-R-UNA constituye un Comité de Gobierno Digital e incluye funciones de) Tj
+ET
+BT
+/F1 9 Tf
+48 347 Td (seguridad digital y SGSI. Acredita lo escrito en el acto de 2024, no implementación ni) Tj
+ET
+BT
+/F1 9 Tf
+48 335 Td (estado actual.) Tj
+ET
+BT
+/F2 11 Tf
+48 315 Td (Importante) Tj
+ET
+BT
+/F1 9 Tf
+48 300 Td (No se incluyen planes COVID ni se presenta una contingencia sanitaria como ciberseguridad.) Tj
+ET
+BT
+/F1 9 Tf
+48 288 Td (No se inventan contactos, datos técnicos, artículos legales, RTO/RPO ni controles) Tj
+ET
+BT
+/F1 9 Tf
+48 276 Td (existentes. Los roles, canales, servicios, proveedores y objetivos deben ser validados y) Tj
+ET
+BT
+/F1 9 Tf
+48 264 Td (aprobados por la Universidad.) Tj
+ET
+BT
+/F2 11 Tf
+48 244 Td (Archivos) Tj
+ET
+BT
+/F1 9 Tf
+48 229 Td (Plan principal PDF/Markdown en 01_PLAN_DE_CONTINGENCIA; plantillas operativas en) Tj
+ET
+BT
+/F1 9 Tf
+48 217 Td (02_ANEXOS_OPERATIVOS; fuentes CABACI y UNAP en 03_FUENTES_UNAP; normas en) Tj
+ET
+BT
+/F1 9 Tf
+48 205 Td (04_MARCO_NORMATIVO; kit Excel en 05_MATRICES_Y_FORMATOS; amenazas, riesgos y alertas) Tj
+ET
+BT
+/F1 9 Tf
+48 193 Td (oficiales en 07_AMENAZAS_Y_RIESGOS.) Tj
+ET
+BT
+/F1 8 Tf
+48 28 Td (Borrador académico — validar y aprobar antes de uso operativo) Tj
+ET
+BT
+/F1 8 Tf
+540 28 Td (1) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000004120 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4256
+%%EOF

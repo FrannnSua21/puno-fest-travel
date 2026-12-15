@@ -1,51 +1,45 @@
-
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const MyApp());
+import 'firebase_options.dart';
+import 'theme/app_colors.dart';
+import 'views/auth_gate.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  runApp(const PunoFestApp());
 }
 
-// Clase principal de la aplicación
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class PunoFestApp extends StatelessWidget {
+  const PunoFestApp({super.key, this.home});
+
+  final Widget? home;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'PUNO FEST',
       debugShowCheckedModeBanner: false,
-      title: 'Mi aplicación',
-      home: const MyHomePage(),
-    );
-  }
-}
-
-// Pantalla principal
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key});
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-// Contenido de la pantalla
-class _MyHomePageState extends State<MyHomePage> {
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Mi primera aplicación'),
-        backgroundColor: Colors.blue,
-      ),
-
-      body: const Center(
-        child: Text(
-          '¡Hola, mundo!',
-          style: TextStyle(
-            fontSize: 30,
-          ),
+      theme: ThemeData(
+        useMaterial3: true,
+        scaffoldBackgroundColor: punoBackground,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: punoBlue,
+          primary: punoBlue,
+          surface: Colors.white,
         ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: punoBackground,
+          foregroundColor: punoNavy,
+          elevation: 0,
+          centerTitle: false,
+        ),
+        fontFamily: 'Roboto',
       ),
+      home: home ?? const AuthGate(),
     );
   }
 }

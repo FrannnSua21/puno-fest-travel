@@ -1,0 +1,29 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "punofesttravel",
+          "appId": "1:472485400031:android:eb2704c26100a95596486a",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "punofesttravel",
+          "configurations": {
+            "android": "1:472485400031:android:eb2704c26100a95596486a",
+            "ios": "1:472485400031:ios:07c7f7cd123547d996486a",
+            "macos": "1:472485400031:ios:07c7f7cd123547d996486a",
+            "windows": "1:472485400031:web:31c3152f026c34d896486a",
+            "web": "1:472485400031:web:a1ac75131234143396486a"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

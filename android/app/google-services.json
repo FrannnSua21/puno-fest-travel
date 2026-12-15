@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "472485400031",
+    "project_id": "punofesttravel",
+    "storage_bucket": "punofesttravel.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:472485400031:android:eb2704c26100a95596486a",
+        "android_client_info": {
+          "package_name": "com.example.apk"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsHWKlxwkGjvOydx2EEv3dJDvAChAHcT8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,2250 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R] /Count 10 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 5035 >>
+stream
+BT
+/F1 8 Tf
+48 815 Td
+(UNAP | Propuesta de contingencia ciberseguridad) Tj
+ET
+BT
+/F2 15 Tf
+48 785 Td
+(Plan de contingencia de ciberseguridad y continuidad operativa) Tj
+ET
+BT
+/F2 13 Tf
+48 753 Td (Plan de contingencia de ciberseguridad y continuidad operativa) Tj
+ET
+BT
+/F2 11 Tf
+48 734 Td (Universidad Nacional del Altiplano de Puno \(UNAP\) — propuesta académica basada) Tj
+ET
+BT
+/F2 11 Tf
+48 719 Td (en CABACI) Tj
+ET
+BT
+/F1 9 Tf
+48 698 Td (**Versión:** 1.0 — propuesta para revisión y aprobación institucional) Tj
+ET
+BT
+/F1 9 Tf
+48 686 Td (**Fecha de elaboración:** 9 de noviembre de 2026) Tj
+ET
+BT
+/F1 9 Tf
+48 674 Td (**Estado:** borrador académico; no aprobado ni emitido por la UNAP) Tj
+ET
+BT
+/F1 9 Tf
+48 662 Td (**Base de trabajo:** “Primera etapa de la metodología CABACI - UNAP”, PDF fuente adjunto) Tj
+ET
+BT
+/F1 9 Tf
+48 650 Td (**Ámbito:** interrupciones, incidentes de seguridad digital y recuperación de servicios) Tj
+ET
+BT
+/F1 9 Tf
+48 638 Td (universitarios) Tj
+ET
+BT
+/F1 9 Tf
+48 620 Td (**Aviso de uso.** Este documento adapta las prioridades, activos hipotéticos, escenarios) Tj
+ET
+BT
+/F1 9 Tf
+48 608 Td (de riesgo, responsabilidades y recomendaciones del PDF CABACI entregado. No es un plan) Tj
+ET
+BT
+/F1 9 Tf
+48 596 Td (institucional vigente, no acredita controles ni canales ya implementados y no reemplaza la) Tj
+ET
+BT
+/F1 9 Tf
+48 584 Td (aprobación de las autoridades, el análisis jurídico ni los procedimientos técnicos) Tj
+ET
+BT
+/F1 9 Tf
+48 572 Td (internos. Los roles, contactos, servicios, prioridades y objetivos de recuperación deben) Tj
+ET
+BT
+/F1 9 Tf
+48 560 Td (ser validados antes de usarlo durante un incidente.) Tj
+ET
+BT
+/F2 11 Tf
+48 540 Td (1. Propósito y resultados esperados) Tj
+ET
+BT
+/F1 9 Tf
+48 519 Td (El plan establece una respuesta coordinada para proteger a las personas y la información,) Tj
+ET
+BT
+/F1 9 Tf
+48 507 Td (sostener o recuperar funciones académicas y administrativas esenciales y aprender de) Tj
+ET
+BT
+/F1 9 Tf
+48 495 Td (incidentes que afecten servicios digitales de la Universidad. Sirve como plantilla) Tj
+ET
+BT
+/F1 9 Tf
+48 483 Td (institucional para:) Tj
+ET
+BT
+/F1 9 Tf
+48 465 Td (1. reconocer un incidente o interrupción y comunicarlo por un canal que la Universidad) Tj
+ET
+BT
+/F1 9 Tf
+48 453 Td (designe;) Tj
+ET
+BT
+/F1 9 Tf
+48 441 Td (2. asignar dirección y responsables sin confundir la respuesta técnica, las decisiones) Tj
+ET
+BT
+/F1 9 Tf
+48 429 Td (académicas, la privacidad y la comunicación pública;) Tj
+ET
+BT
+/F1 9 Tf
+48 417 Td (3. priorizar recuperación según impacto en docencia, matrícula, calificaciones, trámites,) Tj
+ET
+BT
+/F1 9 Tf
+48 405 Td (investigación y gestión;) Tj
+ET
+BT
+/F1 9 Tf
+48 393 Td (4. contener el impacto de forma proporcional, preservar evidencia y evitar cambios) Tj
+ET
+BT
+/F1 9 Tf
+48 381 Td (destructivos o no autorizados;) Tj
+ET
+BT
+/F1 9 Tf
+48 369 Td (5. restablecer servicios solo después de comprobar integridad, acceso autorizado y) Tj
+ET
+BT
+/F1 9 Tf
+48 357 Td (funcionamiento;) Tj
+ET
+BT
+/F1 9 Tf
+48 345 Td (6. registrar decisiones, notificaciones, tareas pendientes y lecciones para corregir el) Tj
+ET
+BT
+/F1 9 Tf
+48 333 Td (plan.) Tj
+ET
+BT
+/F1 9 Tf
+48 315 Td (El plan considera confidencialidad, integridad y disponibilidad. La indisponibilidad no es) Tj
+ET
+BT
+/F1 9 Tf
+48 303 Td (el único impacto: una alteración de avisos, expedientes, notas, identidades o datos) Tj
+ET
+BT
+/F1 9 Tf
+48 291 Td (personales también puede ser crítica.) Tj
+ET
+BT
+/F2 11 Tf
+48 271 Td (2. Alcance y exclusiones) Tj
+ET
+BT
+/F2 10 Tf
+48 250 Td (2.1 En alcance) Tj
+ET
+BT
+/F1 9 Tf
+48 231 Td (• Portal institucional `unap.edu.pe`, Campus Virtual \(`campus.unap.edu.pe`\) e Intranet) Tj
+ET
+BT
+/F1 9 Tf
+48 219 Td (\(`intranet.unap.edu.pe`\), como puntos de acceso observados públicamente en el documento) Tj
+ET
+BT
+/F1 9 Tf
+48 207 Td (base. Sus sistemas, datos, alojamiento, identidad y proveedores requieren confirmación) Tj
+ET
+BT
+/F1 9 Tf
+48 195 Td (interna.) Tj
+ET
+BT
+/F1 9 Tf
+48 183 Td (• Sistemas académicos y administrativos, correo e identidad, investigación, biblioteca,) Tj
+ET
+BT
+/F1 9 Tf
+48 171 Td (repositorios, redes, servidores, nube, endpoints, almacenamiento y respaldos, solo en) Tj
+ET
+BT
+/F1 9 Tf
+48 159 Td (cuanto la UNAP los confirme en su inventario.) Tj
+ET
+BT
+/F1 9 Tf
+48 147 Td (• Incidentes de ciberseguridad, indisponibilidad tecnológica, pérdida/corrupción de) Tj
+ET
+BT
+/F1 9 Tf
+48 135 Td (información, fallo de proveedor o infraestructura, eventos físicos que afecten la) Tj
+ET
+BT
+/F1 9 Tf
+48 123 Td (tecnología y continuidad académica/administrativa.) Tj
+ET
+BT
+/F1 9 Tf
+48 111 Td (• Personal, estudiantes, docentes, autoridades, unidades y proveedores en la medida en que) Tj
+ET
+BT
+/F1 9 Tf
+48 99 Td (la institución los incorpore formalmente.) Tj
+ET
+BT
+/F2 10 Tf
+48 81 Td (2.2 Exclusiones y límites) Tj
+ET
+BT
+/F1 9 Tf
+48 62 Td (• No incluye instrucciones de intrusión, escaneo, explotación o pruebas sobre sistemas.) Tj
+ET
+BT
+/F1 8 Tf
+48 28 Td (Borrador académico — validar y aprobar antes de uso operativo) Tj
+ET
+BT
+/F1 8 Tf
+540 28 Td (1) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5952 >>
+stream
+BT
+/F1 8 Tf
+48 815 Td
+(UNAP | Propuesta de contingencia ciberseguridad) Tj
+ET
+BT
+/F2 15 Tf
+48 785 Td
+(Plan de contingencia de ciberseguridad y continuidad operativa) Tj
+ET
+BT
+/F1 9 Tf
+48 756 Td (Las pruebas técnicas se autorizan y ejecutan mediante procedimientos separados, con) Tj
+ET
+BT
+/F1 9 Tf
+48 744 Td (alcance, ventana y responsable aprobados.) Tj
+ET
+BT
+/F1 9 Tf
+48 732 Td (• No sustituye planes de emergencia física, evacuación, continuidad de salud, respuesta) Tj
+ET
+BT
+/F1 9 Tf
+48 720 Td (legal, protección civil ni los planes institucionales de gestión del riesgo de desastres.) Tj
+ET
+BT
+/F1 9 Tf
+48 708 Td (• No presume que una aplicación procese categorías de datos concretas, que dos portales) Tj
+ET
+BT
+/F1 9 Tf
+48 696 Td (compartan proveedor/arquitectura, ni que existan medidas o fallas específicas.) Tj
+ET
+BT
+/F1 9 Tf
+48 684 Td (• No fija RTO/RPO, plazos legales, teléfonos, cuentas, proveedores, sitios alternativos ni) Tj
+ET
+BT
+/F1 9 Tf
+48 672 Td (contactos no aprobados. Se completan en los anexos y se validan.) Tj
+ET
+BT
+/F2 11 Tf
+48 652 Td (3. Fundamento y trazabilidad con el PDF CABACI) Tj
+ET
+BT
+/F1 9 Tf
+48 631 Td (El PDF fuente contextualiza la UNA Puno y desarrolla controles de estrategia,) Tj
+ET
+BT
+/F1 9 Tf
+48 619 Td (arquitectura/activos, ciberriesgos y proveedores. Este plan convierte sus recomendaciones) Tj
+ET
+BT
+/F1 9 Tf
+48 607 Td (en una propuesta operativa; no atribuye la aprobación del trabajo a la Universidad.) Tj
+ET
+BT
+/F1 8 Tf
+48 589 Td (Tema incorporado al plan   |   PDF CABACI, página física   |   Aplicación) Tj
+ET
+BT
+/F1 8 Tf
+48 579 Td (---  |  ---:  |  ---) Tj
+ET
+BT
+/F1 8 Tf
+48 569 Td (Procesos universitarios y activos/servicios a validar   |   8–10   |   Prioridad) Tj
+ET
+BT
+/F1 8 Tf
+48 559 Td (provisional y análisis de impacto) Tj
+ET
+BT
+/F1 8 Tf
+48 549 Td (Datos que requieren protección y amenazas   |   11   |   Protección, confidencialidad y) Tj
+ET
+BT
+/F1 8 Tf
+48 539 Td (evaluación de incidentes) Tj
+ET
+BT
+/F1 8 Tf
+48 529 Td (Defensa en profundidad, MFA, privilegios, registros, respaldos y restauración   |   12   |) Tj
+ET
+BT
+/F1 8 Tf
+48 519 Td (Preparación y recuperación segura) Tj
+ET
+BT
+/F1 8 Tf
+48 509 Td (Indicadores y revisión de activos   |   13   |   Registro de medidas y ejercicios) Tj
+ET
+BT
+/F1 8 Tf
+48 499 Td (Responsabilidades y gobierno   |   14   |   Estructura de coordinación propuesta) Tj
+ET
+BT
+/F1 8 Tf
+48 489 Td (Canales, escalamiento y cadena de respuesta   |   15   |   Reporte, activación y) Tj
+ET
+BT
+/F1 8 Tf
+48 479 Td (comunicación) Tj
+ET
+BT
+/F1 8 Tf
+48 469 Td (Normativa peruana de referencia   |   16   |   Anexo legal; aplicabilidad a validar) Tj
+ET
+BT
+/F1 8 Tf
+48 459 Td (Diseño y límites de confianza hipotéticos   |   18–19   |   Recuperación por dependencias) Tj
+ET
+BT
+/F1 8 Tf
+48 449 Td (verificadas) Tj
+ET
+BT
+/F1 8 Tf
+48 439 Td (Inventario mínimo y control de cambios   |   20–21   |   Anexo de inventario operacional) Tj
+ET
+BT
+/F1 8 Tf
+48 429 Td (Herramientas, límites y autorización   |   22–23   |   Plan no habilita pruebas técnicas) Tj
+ET
+BT
+/F1 8 Tf
+48 419 Td (por sí mismo) Tj
+ET
+BT
+/F1 8 Tf
+48 409 Td (Ejemplo de activos universitarios   |   24   |   Catálogo inicial sujeto a validación) Tj
+ET
+BT
+/F1 8 Tf
+48 399 Td (Método y escenarios de riesgo   |   25–26   |   Criterios de activación y escenarios) Tj
+ET
+BT
+/F1 8 Tf
+48 389 Td (Priorización y tratamiento de riesgos   |   27–28   |   Decisiones, responsables y riesgo) Tj
+ET
+BT
+/F1 8 Tf
+48 379 Td (residual) Tj
+ET
+BT
+/F1 8 Tf
+48 369 Td (Seguro cibernético y transferencia   |   29–30   |   No sustituye prevención ni respuesta) Tj
+ET
+BT
+/F1 8 Tf
+48 359 Td (Criticidad y supervisión de proveedores   |   31–34   |   Coordinación y dependencia) Tj
+ET
+BT
+/F1 8 Tf
+48 349 Td (externa) Tj
+ET
+BT
+/F1 8 Tf
+48 339 Td (Fases de implementación y conclusiones   |   35–36   |   Aprobación, ejercicios y mejora) Tj
+ET
+BT
+/F1 9 Tf
+48 323 Td (El documento original no especifica artículos legales, contactos institucionales) Tj
+ET
+BT
+/F1 9 Tf
+48 311 Td (confirmados, inventario técnico completo ni RTO/RPO; este plan tampoco los inventa.) Tj
+ET
+BT
+/F2 11 Tf
+48 291 Td (4. Supuestos, hechos y datos por validar) Tj
+ET
+BT
+/F2 10 Tf
+48 270 Td (4.1 Base documental comprobada) Tj
+ET
+BT
+/F1 9 Tf
+48 251 Td (• El PDF CABACI presenta `unap.edu.pe`, Campus Virtual e Intranet como puntos de entrada) Tj
+ET
+BT
+/F1 9 Tf
+48 239 Td (visibles y advierte que no revela los sistemas, datos, servidores, controles ni) Tj
+ET
+BT
+/F1 9 Tf
+48 227 Td (proveedores internos.) Tj
+ET
+BT
+/F1 9 Tf
+48 215 Td (• El PDF recomienda inventario, evaluación de impacto, respaldos protegidos y probados,) Tj
+ET
+BT
+/F1 9 Tf
+48 203 Td (MFA para accesos privilegiados/remotos, mínimo privilegio, registro de eventos y respuesta) Tj
+ET
+BT
+/F1 9 Tf
+48 191 Td (coordinada.) Tj
+ET
+BT
+/F1 9 Tf
+48 179 Td (• La Resolución Rectoral N.° 0538-2024-R-UNA \(13 de marzo de 2024\), localizada en el) Tj
+ET
+BT
+/F1 9 Tf
+48 167 Td (portal de transparencia de la UNAP, constituye un Comité de Gobierno Digital e incluye) Tj
+ET
+BT
+/F1 9 Tf
+48 155 Td (funciones vinculadas a seguridad digital y al SGSI. Es evidencia de un acto y de funciones) Tj
+ET
+BT
+/F1 9 Tf
+48 143 Td (asignadas en esa fecha, no prueba de implementación ni de su composición vigente en 2026.) Tj
+ET
+BT
+/F2 10 Tf
+48 125 Td (4.2 Debe verificarse antes de aprobar) Tj
+ET
+BT
+/F1 9 Tf
+48 106 Td (1. Responsable institucional actual del plan y autoridad facultada para activarlo.) Tj
+ET
+BT
+/F1 9 Tf
+48 94 Td (2. Resoluciones posteriores que hayan modificado el Comité de Gobierno Digital, OTI,) Tj
+ET
+BT
+/F1 9 Tf
+48 82 Td (Oficial de Seguridad de la Información o responsables de datos personales.) Tj
+ET
+BT
+/F1 9 Tf
+48 70 Td (3. Inventario de servicios, dueños funcionales/técnicos, datos tratados, criticidad,) Tj
+ET
+BT
+/F1 9 Tf
+48 58 Td (proveedores y dependencias.) Tj
+ET
+BT
+/F1 8 Tf
+48 28 Td (Borrador académico — validar y aprobar antes de uso operativo) Tj
+ET
+BT
+/F1 8 Tf
+540 28 Td (2) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 5577 >>
+stream
+BT
+/F1 8 Tf
+48 815 Td
+(UNAP | Propuesta de contingencia ciberseguridad) Tj
+ET
+BT
+/F2 15 Tf
+48 785 Td
+(Plan de contingencia de ciberseguridad y continuidad operativa) Tj
+ET
+BT
+/F1 9 Tf
+48 756 Td (4. Canales internos y alternativos de reporte; teléfonos, correos y árbol de llamada) Tj
+ET
+BT
+/F1 9 Tf
+48 744 Td (institucionales vigentes.) Tj
+ET
+BT
+/F1 9 Tf
+48 732 Td (5. Contratos y compromisos de proveedores, ubicaciones de respaldo, capacidades de) Tj
+ET
+BT
+/F1 9 Tf
+48 720 Td (restauración y mecanismos fuera de línea.) Tj
+ET
+BT
+/F1 9 Tf
+48 708 Td (6. RTO/RPO y ventanas máximas tolerables, aprobados por cada dueño de proceso.) Tj
+ET
+BT
+/F1 9 Tf
+48 696 Td (7. Obligaciones y plazos de notificación aplicables a cada incidente, confirmados por) Tj
+ET
+BT
+/F1 9 Tf
+48 684 Td (asesoría jurídica y privacidad.) Tj
+ET
+BT
+/F1 9 Tf
+48 666 Td (Hasta completar estos datos, los anexos usan campos por llenar. No se debe retrasar una) Tj
+ET
+BT
+/F1 9 Tf
+48 654 Td (respuesta urgente por completar la plantilla.) Tj
+ET
+BT
+/F2 11 Tf
+48 634 Td (5. Gobierno, coordinación y responsabilidades) Tj
+ET
+BT
+/F1 9 Tf
+48 613 Td (La estructura siguiente es propuesta y debe contrastarse con el organigrama y las) Tj
+ET
+BT
+/F1 9 Tf
+48 601 Td (resoluciones vigentes. La R.R. N.° 0538-2024-R-UNA es referencia para el Comité de) Tj
+ET
+BT
+/F1 9 Tf
+48 589 Td (Gobierno Digital, no sustituto de la verificación actual.) Tj
+ET
+BT
+/F1 8 Tf
+48 571 Td (Función   |   Responsabilidad propuesta) Tj
+ET
+BT
+/F1 8 Tf
+48 561 Td (---  |  ---) Tj
+ET
+BT
+/F1 8 Tf
+48 551 Td (Autoridad que activa   |   Declara el nivel de respuesta, prioriza recursos, autoriza) Tj
+ET
+BT
+/F1 8 Tf
+48 541 Td (medidas institucionales extraordinarias y aprueba mensajes de alto impacto.) Tj
+ET
+BT
+/F1 8 Tf
+48 531 Td (Coordinación del incidente   |   Mantiene situación común, convoca responsables, registra) Tj
+ET
+BT
+/F1 8 Tf
+48 521 Td (decisiones, dependencias, tareas y criterios de cierre.) Tj
+ET
+BT
+/F1 8 Tf
+48 511 Td (OTI / responsable técnico   |   Diagnóstico y contención técnica autorizados, cambios bajo) Tj
+ET
+BT
+/F1 8 Tf
+48 501 Td (control, recuperación, pruebas y documentación técnica.) Tj
+ET
+BT
+/F1 8 Tf
+48 491 Td (Oficial de Seguridad de la Información / equipo designado   |   Asesorar en clasificación,) Tj
+ET
+BT
+/F1 8 Tf
+48 481 Td (riesgo, priorización, evidencia, controles y seguimiento del incidente. Confirmar titular) Tj
+ET
+BT
+/F1 8 Tf
+48 471 Td (actual.) Tj
+ET
+BT
+/F1 8 Tf
+48 461 Td (Dueño funcional del servicio/proceso   |   Determina impacto académico/administrativo,) Tj
+ET
+BT
+/F1 8 Tf
+48 451 Td (valida datos y funciones críticas, define alternativa manual y acepta la restauración) Tj
+ET
+BT
+/F1 8 Tf
+48 441 Td (funcional.) Tj
+ET
+BT
+/F1 8 Tf
+48 431 Td (Asesoría jurídica y responsable de privacidad/ODP   |   Evalúa obligaciones, preservación,) Tj
+ET
+BT
+/F1 8 Tf
+48 421 Td (confidencialidad, notificación a autoridades/titulares cuando corresponda y restricciones) Tj
+ET
+BT
+/F1 8 Tf
+48 411 Td (legales.) Tj
+ET
+BT
+/F1 8 Tf
+48 401 Td (Comunicaciones institucionales   |   Emite mensajes aprobados, accesibles y consistentes;) Tj
+ET
+BT
+/F1 8 Tf
+48 391 Td (no difunde causas no confirmadas ni datos personales.) Tj
+ET
+BT
+/F1 8 Tf
+48 381 Td (Abastecimiento/gestión de contratos   |   Facilita contactos y obligaciones contractuales;) Tj
+ET
+BT
+/F1 8 Tf
+48 371 Td (coordina al proveedor por el canal acordado.) Tj
+ET
+BT
+/F1 8 Tf
+48 361 Td (Proveedor   |   Actúa solo en sistemas y permisos contractualmente autorizados; preserva) Tj
+ET
+BT
+/F1 8 Tf
+48 351 Td (registros acordados, informa estado y evidencia y no publica mensajes institucionales sin) Tj
+ET
+BT
+/F1 8 Tf
+48 341 Td (autorización.) Tj
+ET
+BT
+/F1 8 Tf
+48 331 Td (Usuarios y unidades   |   Reportan pronto por canal oficial, preservan mensajes/equipos) Tj
+ET
+BT
+/F1 8 Tf
+48 321 Td (según indicación y no intentan reparar, divulgar o investigar por cuenta propia.) Tj
+ET
+BT
+/F1 9 Tf
+48 305 Td (Se designará un titular y suplente por función. La lista se completa y mantiene fuera de) Tj
+ET
+BT
+/F1 9 Tf
+48 293 Td (copias públicas. Para evitar dependencia en un único canal, se aprueba un mecanismo) Tj
+ET
+BT
+/F1 9 Tf
+48 281 Td (alternativo que siga disponible si correo, portal, Campus Virtual o Intranet están) Tj
+ET
+BT
+/F1 9 Tf
+48 269 Td (afectados.) Tj
+ET
+BT
+/F2 11 Tf
+48 249 Td (6. Priorización y niveles de activación) Tj
+ET
+BT
+/F1 9 Tf
+48 228 Td (La prioridad provisional se basa en los ejemplos CABACI \(páginas físicas 9–10\), no en una) Tj
+ET
+BT
+/F1 9 Tf
+48 216 Td (evaluación técnica de la UNAP.) Tj
+ET
+BT
+/F2 10 Tf
+48 198 Td (Nivel 0 — Registro y evaluación) Tj
+ET
+BT
+/F1 9 Tf
+48 179 Td (Indicios sin impacto confirmado o evento aislado que puede gestionarse por el) Tj
+ET
+BT
+/F1 9 Tf
+48 167 Td (procedimiento operativo normal. Registrar, asignar responsable y vigilar cambios. Escalar) Tj
+ET
+BT
+/F1 9 Tf
+48 155 Td (si afecta más servicios, hay privilegios comprometidos, datos expuestos o no se recupera.) Tj
+ET
+BT
+/F2 10 Tf
+48 137 Td (Nivel 1 — Respuesta parcial) Tj
+ET
+BT
+/F1 9 Tf
+48 118 Td (Un servicio o unidad presenta degradación/compromiso acotado y hay alternativas) Tj
+ET
+BT
+/F1 9 Tf
+48 106 Td (autorizadas. Convocar OTI, dueño del servicio y seguridad; fijar frecuencia de) Tj
+ET
+BT
+/F1 9 Tf
+48 94 Td (actualización y preparar activación más amplia. La autoridad designada confirma medidas) Tj
+ET
+BT
+/F1 9 Tf
+48 82 Td (que afecten a usuarios.) Tj
+ET
+BT
+/F2 10 Tf
+48 64 Td (Nivel 2 — Incidente institucional) Tj
+ET
+BT
+/F1 8 Tf
+48 28 Td (Borrador académico — validar y aprobar antes de uso operativo) Tj
+ET
+BT
+/F1 8 Tf
+540 28 Td (3) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 6289 >>
+stream
+BT
+/F1 8 Tf
+48 815 Td
+(UNAP | Propuesta de contingencia ciberseguridad) Tj
+ET
+BT
+/F2 15 Tf
+48 785 Td
+(Plan de contingencia de ciberseguridad y continuidad operativa) Tj
+ET
+BT
+/F1 9 Tf
+48 756 Td (Varios servicios/procesos o un proceso de alta criticidad están comprometidos; se sospecha) Tj
+ET
+BT
+/F1 9 Tf
+48 744 Td (exposición de datos personales; existe indisponibilidad prolongada; un proveedor esencial) Tj
+ET
+BT
+/F1 9 Tf
+48 732 Td (no puede sostener el servicio; o hay riesgo de propagación/alteración de registros.) Tj
+ET
+BT
+/F1 9 Tf
+48 720 Td (Activar coordinación institucional, asesoría legal/privacidad, comunicaciones y) Tj
+ET
+BT
+/F1 9 Tf
+48 708 Td (responsables de proveedores.) Tj
+ET
+BT
+/F2 10 Tf
+48 690 Td (Nivel 3 — Crisis institucional) Tj
+ET
+BT
+/F1 9 Tf
+48 671 Td (Impacto amplio en docencia, trámites oficiales, identidad o información; pérdida de) Tj
+ET
+BT
+/F1 9 Tf
+48 659 Td (confianza en la integridad de registros; varios servicios esenciales inaccesibles; amenaza) Tj
+ET
+BT
+/F1 9 Tf
+48 647 Td (a personas; o necesidad de decisiones ejecutivas, comunicación pública y recursos) Tj
+ET
+BT
+/F1 9 Tf
+48 635 Td (extraordinarios. Activación por autoridad competente y coordinación ejecutiva.) Tj
+ET
+BT
+/F1 9 Tf
+48 617 Td (**Criterio conservador:** ante duda razonable sobre datos personales, privilegios de) Tj
+ET
+BT
+/F1 9 Tf
+48 605 Td (administración, alteración de calificaciones/expedientes o posible propagación, elevar) Tj
+ET
+BT
+/F1 9 Tf
+48 593 Td (para evaluación; no esperar certeza forense para proteger a personas y servicios.) Tj
+ET
+BT
+/F2 10 Tf
+48 575 Td (Identificación de amenazas y riesgos — evidencia disponible) Tj
+ET
+BT
+/F1 9 Tf
+48 556 Td (Las alertas integradas de seguridad digital del Centro Nacional de Seguridad Digital) Tj
+ET
+BT
+/F1 9 Tf
+48 544 Td (\(CNSD\), publicadas por la PCM, aportan evidencia oficial de amenazas observadas en el) Tj
+ET
+BT
+/F1 9 Tf
+48 532 Td (entorno digital peruano. La alerta N.° 221-2026-CNSD \(09/11/2026\) describe, entre otras,) Tj
+ET
+BT
+/F1 9 Tf
+48 520 Td (una vulnerabilidad de elusión de autenticación/MFA en SonicWall SonicOS SSLVPN) Tj
+ET
+BT
+/F1 9 Tf
+48 508 Td (\(CVE-2026-19868\) y vulnerabilidades en Linux, OpenSSH, WooCommerce y Microsoft Paint. La) Tj
+ET
+BT
+/F1 9 Tf
+48 496 Td (alerta N.° 220-2026-CNSD \(07/11/2026\) trata vulnerabilidades de omisión de autorización e) Tj
+ET
+BT
+/F1 9 Tf
+48 484 Td (inyección de comandos en productos Barracuda, además de vulnerabilidades en WordPress y) Tj
+ET
+BT
+/F1 9 Tf
+48 472 Td (WebKit. Los PDF oficiales y sus enlaces se incluyen en `07_AMENAZAS_Y_RIESGOS/`.) Tj
+ET
+BT
+/F1 9 Tf
+48 454 Td (Estas fuentes acreditan que las clases de amenaza fueron reportadas por el CNSD; **no**) Tj
+ET
+BT
+/F1 9 Tf
+48 442 Td (acreditan que la UNAP use esos productos, esté expuesta, haya sufrido ataques o tenga) Tj
+ET
+BT
+/F1 9 Tf
+48 430 Td (vulnerabilidades pendientes. Por ello la evaluación institucional de probabilidad y nivel) Tj
+ET
+BT
+/F1 9 Tf
+48 418 Td (de riesgo queda **pendiente** hasta contrastar inventario, exposición, versiones,) Tj
+ET
+BT
+/F1 9 Tf
+48 406 Td (configuración y estado de parches con la OTI autorizada.) Tj
+ET
+BT
+/F1 8 Tf
+48 388 Td (Amenaza documentada por fuente oficial   |   Riesgo condicional para servicios) Tj
+ET
+BT
+/F1 8 Tf
+48 378 Td (universitarios   |   Estado de aplicabilidad UNAP   |   Validación necesaria) Tj
+ET
+BT
+/F1 8 Tf
+48 368 Td (---  |  ---  |  ---  |  ---) Tj
+ET
+BT
+/F1 8 Tf
+48 358 Td (Elusión de autenticación/MFA en acceso remoto SonicWall SSLVPN \(CVE-2026-19868\), CNSD) Tj
+ET
+BT
+/F1 8 Tf
+48 348 Td (221-2026, p. 4   |   Si la institución opera el producto y la versión afectada está) Tj
+ET
+BT
+/F1 8 Tf
+48 338 Td (expuesta, acceso no autorizado podría comprometer identidad, sistemas dependientes y) Tj
+ET
+BT
+/F1 8 Tf
+48 328 Td (continuidad.   |   No confirmado; probabilidad/nivel no evaluados.   |   Inventario de) Tj
+ET
+BT
+/F1 8 Tf
+48 318 Td (perímetro y acceso remoto, producto/versión, exposición, configuración y parche aplicado.) Tj
+ET
+BT
+/F1 8 Tf
+48 308 Td (Omisión de autorización e inyección de comandos en productos Barracuda, CNSD 220-2026, p.) Tj
+ET
+BT
+/F1 8 Tf
+48 298 Td (4   |   Si un componente afectado está en uso y es alcanzable, podría resultar en acceso o) Tj
+ET
+BT
+/F1 8 Tf
+48 288 Td (ejecución no autorizada, afectando confidencialidad, integridad o disponibilidad.   |   No) Tj
+ET
+BT
+/F1 8 Tf
+48 278 Td (confirmado; probabilidad/nivel no evaluados.   |   Inventario de productos, versión,) Tj
+ET
+BT
+/F1 8 Tf
+48 268 Td (función, exposición, avisos del fabricante y remediación.) Tj
+ET
+BT
+/F1 8 Tf
+48 258 Td (Vulnerabilidades críticas en sistemas operativos y servicios \(incluidos Linux/OpenSSH\),) Tj
+ET
+BT
+/F1 8 Tf
+48 248 Td (complementos/aplicaciones \(WooCommerce, WordPress, WebKit y Paint\), CNSD 220/221-2026   |) Tj
+ET
+BT
+/F1 8 Tf
+48 238 Td (Si hay activos UNAP vulnerables y accesibles, la explotación podría interrumpir servicios,) Tj
+ET
+BT
+/F1 8 Tf
+48 228 Td (alterar información o facilitar acceso no autorizado.   |   No confirmado;) Tj
+ET
+BT
+/F1 8 Tf
+48 218 Td (probabilidad/nivel no evaluados.   |   Inventario de activos y versiones, dependencia de) Tj
+ET
+BT
+/F1 8 Tf
+48 208 Td (proveedor, exposición, telemetría y estado de actualizaciones.) Tj
+ET
+BT
+/F1 9 Tf
+48 192 Td (No se asignan puntajes ni se presenta una clasificación de riesgo institucional sin datos) Tj
+ET
+BT
+/F1 9 Tf
+48 180 Td (de activos y controles. La matriz de `07_AMENAZAS_Y_RIESGOS/MATRIZ_AMENAZAS_RIESGOS.xlsx`) Tj
+ET
+BT
+/F1 9 Tf
+48 168 Td (separa lo observado en las fuentes de la evaluación condicional; debe completarse y) Tj
+ET
+BT
+/F1 9 Tf
+48 156 Td (aprobarse por los responsables institucionales.) Tj
+ET
+BT
+/F2 11 Tf
+48 136 Td (7. Procedimiento común de respuesta) Tj
+ET
+BT
+/F2 10 Tf
+48 115 Td (Fase A — Preparación) Tj
+ET
+BT
+/F1 9 Tf
+48 96 Td (• Mantener este plan, contactos reservados, inventario y fichas de servicio con dueño,) Tj
+ET
+BT
+/F1 9 Tf
+48 84 Td (suplente, dependencias y proveedor.) Tj
+ET
+BT
+/F1 9 Tf
+48 72 Td (• Acordar procedimientos de cambios, acceso de emergencia, resguardo de registros,) Tj
+ET
+BT
+/F1 9 Tf
+48 60 Td (respaldos aislados/protegidos y restauración probada.) Tj
+ET
+BT
+/F1 8 Tf
+48 28 Td (Borrador académico — validar y aprobar antes de uso operativo) Tj
+ET
+BT
+/F1 8 Tf
+540 28 Td (4) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 5345 >>
+stream
+BT
+/F1 8 Tf
+48 815 Td
+(UNAP | Propuesta de contingencia ciberseguridad) Tj
+ET
+BT
+/F2 15 Tf
+48 785 Td
+(Plan de contingencia de ciberseguridad y continuidad operativa) Tj
+ET
+BT
+/F1 9 Tf
+48 756 Td (• Definir lugares y medios alternativos de coordinación, comunicación y acceso a) Tj
+ET
+BT
+/F1 9 Tf
+48 744 Td (procedimientos; probar que funcionan fuera del sistema primario.) Tj
+ET
+BT
+/F1 9 Tf
+48 732 Td (• Capacitar a usuarios para reportar síntomas sin compartir contraseñas, códigos MFA,) Tj
+ET
+BT
+/F1 9 Tf
+48 720 Td (tokens, información de sesión o capturas con datos personales innecesarios.) Tj
+ET
+BT
+/F1 9 Tf
+48 708 Td (• Planificar ejercicios de mesa y pruebas de restauración autorizadas. Las pruebas no) Tj
+ET
+BT
+/F1 9 Tf
+48 696 Td (deben afectar producción sin autorización y plan de reversa.) Tj
+ET
+BT
+/F2 10 Tf
+48 678 Td (Fase B — Detección, reporte y registro) Tj
+ET
+BT
+/F1 9 Tf
+48 659 Td (1. Registrar hora y zona horaria, servicio afectado, síntoma observable, alcance estimado,) Tj
+ET
+BT
+/F1 9 Tf
+48 647 Td (quién reporta y canal usado.) Tj
+ET
+BT
+/F1 9 Tf
+48 635 Td (2. No pedir ni reenviar contraseñas, códigos de autenticación ni información personal no) Tj
+ET
+BT
+/F1 9 Tf
+48 623 Td (necesaria.) Tj
+ET
+BT
+/F1 9 Tf
+48 611 Td (3. Asignar identificador de incidente y responsable de coordinación. Mantener bitácora de) Tj
+ET
+BT
+/F1 9 Tf
+48 599 Td (hechos, hipótesis separadas de hechos, decisiones y responsables.) Tj
+ET
+BT
+/F1 9 Tf
+48 587 Td (4. Preservar evidencia mediante personal autorizado; registrar quién la obtuvo, cuándo,) Tj
+ET
+BT
+/F1 9 Tf
+48 575 Td (dónde se custodia y transferencias. No borrar, resetear o modificar el sistema afectado) Tj
+ET
+BT
+/F1 9 Tf
+48 563 Td (salvo instrucción autorizada para reducir un daño urgente.) Tj
+ET
+BT
+/F1 9 Tf
+48 551 Td (5. Evaluar confidencialidad, integridad, disponibilidad, procesos afectados, personas,) Tj
+ET
+BT
+/F1 9 Tf
+48 539 Td (terceros y potencial de propagación.) Tj
+ET
+BT
+/F2 10 Tf
+48 521 Td (Fase C — Clasificación y activación) Tj
+ET
+BT
+/F1 9 Tf
+48 502 Td (• Aplicar niveles 0–3; registrar fundamento y autoridad que decide.) Tj
+ET
+BT
+/F1 9 Tf
+48 490 Td (• Identificar servicios, procesos, datos y dependencias confirmadas. Separar hechos) Tj
+ET
+BT
+/F1 9 Tf
+48 478 Td (públicos de información interna sensible.) Tj
+ET
+BT
+/F1 9 Tf
+48 466 Td (• Convocar únicamente roles necesarios y establecer medio alternativo que no dependa del) Tj
+ET
+BT
+/F1 9 Tf
+48 454 Td (servicio comprometido.) Tj
+ET
+BT
+/F1 9 Tf
+48 442 Td (• Definir siguiente actualización, objetivo inmediato y criterio para escalar o reducir) Tj
+ET
+BT
+/F1 9 Tf
+48 430 Td (nivel.) Tj
+ET
+BT
+/F2 10 Tf
+48 412 Td (Fase D — Contención segura) Tj
+ET
+BT
+/F1 9 Tf
+48 393 Td (• La autoridad técnica designada decide medidas proporcionales para limitar daño,) Tj
+ET
+BT
+/F1 9 Tf
+48 381 Td (respetando seguridad de personas, continuidad y cambios autorizados.) Tj
+ET
+BT
+/F1 9 Tf
+48 369 Td (• Priorizar aislamiento lógico/administrativo seguro de componentes confirmados como) Tj
+ET
+BT
+/F1 9 Tf
+48 357 Td (afectados, restricción temporal de accesos comprometidos y protección de respaldos;) Tj
+ET
+BT
+/F1 9 Tf
+48 345 Td (registrar cada decisión y efecto esperado.) Tj
+ET
+BT
+/F1 9 Tf
+48 333 Td (• Evitar apagados, borrados, restauraciones, bloqueos masivos o cambios irreversibles sin) Tj
+ET
+BT
+/F1 9 Tf
+48 321 Td (evaluar evidencia e impacto, excepto cuando una autoridad responsable determine que la) Tj
+ET
+BT
+/F1 9 Tf
+48 309 Td (protección inmediata exige actuar y documente el motivo.) Tj
+ET
+BT
+/F1 9 Tf
+48 297 Td (• Coordinar medidas en sistemas de proveedor conforme al contrato. No ejecutar pruebas ni) Tj
+ET
+BT
+/F1 9 Tf
+48 285 Td (cambios en sistemas de terceros sin permiso expreso.) Tj
+ET
+BT
+/F2 10 Tf
+48 267 Td (Fase E — Erradicación y recuperación) Tj
+ET
+BT
+/F1 9 Tf
+48 248 Td (1. La OTI y los responsables autorizados identifican y corrigen la causa dentro del) Tj
+ET
+BT
+/F1 9 Tf
+48 236 Td (alcance confirmado; la investigación técnica detallada sigue el procedimiento) Tj
+ET
+BT
+/F1 9 Tf
+48 224 Td (institucional aprobado.) Tj
+ET
+BT
+/F1 9 Tf
+48 212 Td (2. Seleccionar una copia de respaldo con integridad y fecha apropiadas; verificar que no) Tj
+ET
+BT
+/F1 9 Tf
+48 200 Td (esté afectada antes de usarla.) Tj
+ET
+BT
+/F1 9 Tf
+48 188 Td (3. Recuperar primero dependencias aprobadas \(por ejemplo, identidad, DNS, red,) Tj
+ET
+BT
+/F1 9 Tf
+48 176 Td (almacenamiento o aplicación\) según arquitectura validada; no suponer que los tres portales) Tj
+ET
+BT
+/F1 9 Tf
+48 164 Td (comparten componentes.) Tj
+ET
+BT
+/F1 9 Tf
+48 152 Td (4. Probar acceso por roles autorizados, integridad de datos, funciones críticas,) Tj
+ET
+BT
+/F1 9 Tf
+48 140 Td (registro/monitoreo y comunicaciones. El dueño funcional acepta el servicio antes de) Tj
+ET
+BT
+/F1 9 Tf
+48 128 Td (declarar recuperación.) Tj
+ET
+BT
+/F1 9 Tf
+48 116 Td (5. Reabrir de manera controlada y vigilar recurrencia, errores, alertas, colas, datos) Tj
+ET
+BT
+/F1 9 Tf
+48 104 Td (duplicados o transacciones incompletas.) Tj
+ET
+BT
+/F1 9 Tf
+48 92 Td (6. Mantener alternativa manual hasta que el servicio y la reconciliación de datos estén) Tj
+ET
+BT
+/F1 9 Tf
+48 80 Td (aceptados.) Tj
+ET
+BT
+/F2 10 Tf
+48 62 Td (Fase F — Comunicación, obligaciones y cierre) Tj
+ET
+BT
+/F1 8 Tf
+48 28 Td (Borrador académico — validar y aprobar antes de uso operativo) Tj
+ET
+BT
+/F1 8 Tf
+540 28 Td (5) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 5419 >>
+stream
+BT
+/F1 8 Tf
+48 815 Td
+(UNAP | Propuesta de contingencia ciberseguridad) Tj
+ET
+BT
+/F2 15 Tf
+48 785 Td
+(Plan de contingencia de ciberseguridad y continuidad operativa) Tj
+ET
+BT
+/F1 9 Tf
+48 756 Td (• La asesoría jurídica/privacidad determina, con hechos disponibles, si corresponden) Tj
+ET
+BT
+/F1 9 Tf
+48 744 Td (comunicaciones a autoridades, titulares, asegurador o terceros y qué plazos aplican. El) Tj
+ET
+BT
+/F1 9 Tf
+48 732 Td (plan no establece plazos legales universales.) Tj
+ET
+BT
+/F1 9 Tf
+48 720 Td (• Comunicaciones prepara mensajes con hora, servicios afectados, impacto confirmado,) Tj
+ET
+BT
+/F1 9 Tf
+48 708 Td (medidas para usuarios, próximo aviso y canal alternativo. No atribuye culpables ni revela) Tj
+ET
+BT
+/F1 9 Tf
+48 696 Td (datos personales, detalles que faciliten abuso o hipótesis no validadas.) Tj
+ET
+BT
+/F1 9 Tf
+48 684 Td (• Cerrar cuando el dueño del servicio acepta recuperación, la autoridad reduce/desactiva) Tj
+ET
+BT
+/F1 9 Tf
+48 672 Td (el nivel, el riesgo residual tiene responsable, las obligaciones se atendieron y hay plan) Tj
+ET
+BT
+/F1 9 Tf
+48 660 Td (de acciones.) Tj
+ET
+BT
+/F1 9 Tf
+48 648 Td (• Realizar revisión posterior: línea de tiempo, decisiones, causa confirmada o pendiente,) Tj
+ET
+BT
+/F1 9 Tf
+48 636 Td (impacto, eficacia de alternativas, respaldos, proveedores y tareas con responsable/fecha.) Tj
+ET
+BT
+/F2 11 Tf
+48 616 Td (8. Guías de decisión por escenario) Tj
+ET
+BT
+/F1 9 Tf
+48 595 Td (Las guías indican coordinación y decisiones defensivas; no contienen técnicas de) Tj
+ET
+BT
+/F1 9 Tf
+48 583 Td (intrusión.) Tj
+ET
+BT
+/F2 10 Tf
+48 565 Td (8.1 Indisponibilidad o alteración del portal institucional) Tj
+ET
+BT
+/F1 9 Tf
+48 546 Td (• Confirmar la observación desde una fuente independiente y registrar hora, mensaje y) Tj
+ET
+BT
+/F1 9 Tf
+48 534 Td (páginas afectadas; no publicar capturas con datos sensibles.) Tj
+ET
+BT
+/F1 9 Tf
+48 522 Td (• Convocar dueño del portal, OTI, seguridad y proveedor de alojamiento/dominio confirmado.) Tj
+ET
+BT
+/F1 9 Tf
+48 510 Td (• Distinguir indisponibilidad, modificación no autorizada, error de publicación y fallo de) Tj
+ET
+BT
+/F1 9 Tf
+48 498 Td (proveedor sin asumir causa.) Tj
+ET
+BT
+/F1 9 Tf
+48 486 Td (• Si se sospecha alteración, proteger cuentas de publicación mediante el equipo) Tj
+ET
+BT
+/F1 9 Tf
+48 474 Td (autorizado, pausar cambios editoriales de forma controlada y preservar registros.) Tj
+ET
+BT
+/F1 9 Tf
+48 462 Td (• Activar el canal institucional alternativo aprobado para avisos, si la autoridad de) Tj
+ET
+BT
+/F1 9 Tf
+48 450 Td (comunicaciones lo decide.) Tj
+ET
+BT
+/F1 9 Tf
+48 438 Td (• Restaurar solo una versión verificada y aprobada; dueño funcional valida autenticidad de) Tj
+ET
+BT
+/F1 9 Tf
+48 426 Td (avisos, enlaces y formularios.) Tj
+ET
+BT
+/F2 10 Tf
+48 408 Td (8.2 Posible compromiso de cuenta privilegiada o acceso a Campus Virtual/Intranet) Tj
+ET
+BT
+/F1 9 Tf
+48 389 Td (• Registrar el servicio e impacto informado; no solicitar claves ni códigos MFA.) Tj
+ET
+BT
+/F1 9 Tf
+48 377 Td (• Convocar OTI, seguridad, dueño del servicio e identidad; determinar alcance y) Tj
+ET
+BT
+/F1 9 Tf
+48 365 Td (privilegios con procedimientos internos autorizados.) Tj
+ET
+BT
+/F1 9 Tf
+48 353 Td (• El responsable autorizado decide revocación temporal de sesiones/credenciales,) Tj
+ET
+BT
+/F1 9 Tf
+48 341 Td (recuperación segura y revisión de accesos; proteger cuentas de recuperación y de) Tj
+ET
+BT
+/F1 9 Tf
+48 329 Td (emergencia.) Tj
+ET
+BT
+/F1 9 Tf
+48 317 Td (• Revisar actividad pertinente y cambios realizados, preservando evidencia. No atribuir el) Tj
+ET
+BT
+/F1 9 Tf
+48 305 Td (evento a un usuario sin validar.) Tj
+ET
+BT
+/F1 9 Tf
+48 293 Td (• Dueño del servicio valida acceso, roles, integridad y procesos afectados antes de) Tj
+ET
+BT
+/F1 9 Tf
+48 281 Td (reabrir.) Tj
+ET
+BT
+/F2 10 Tf
+48 263 Td (8.3 Sospecha de malware, cifrado o pérdida de información) Tj
+ET
+BT
+/F1 9 Tf
+48 244 Td (• Priorizar seguridad de personas y evitar conectar medios/cuentas de respaldo al entorno) Tj
+ET
+BT
+/F1 9 Tf
+48 232 Td (posiblemente afectado.) Tj
+ET
+BT
+/F1 9 Tf
+48 220 Td (• Activar nivel institucional si se propaga, afecta respaldos o detiene un proceso) Tj
+ET
+BT
+/F1 9 Tf
+48 208 Td (crítico.) Tj
+ET
+BT
+/F1 9 Tf
+48 196 Td (• La OTI decide aislamiento autorizado y preservación de registros; no se ejecutan) Tj
+ET
+BT
+/F1 9 Tf
+48 184 Td (herramientas improvisadas ni se limpian equipos antes de preservar evidencia.) Tj
+ET
+BT
+/F1 9 Tf
+48 172 Td (• Verificar disponibilidad e integridad de copias desde un entorno considerado confiable) Tj
+ET
+BT
+/F1 9 Tf
+48 160 Td (por personal autorizado; determinar punto de restauración con el dueño.) Tj
+ET
+BT
+/F1 9 Tf
+48 148 Td (• Evaluar datos personales, proveedores, dependencias y necesidad de notificación con) Tj
+ET
+BT
+/F1 9 Tf
+48 136 Td (asesoría jurídica/privacidad.) Tj
+ET
+BT
+/F1 9 Tf
+48 124 Td (• No afirmar recuperación hasta reconciliar registros y probar funciones críticas.) Tj
+ET
+BT
+/F2 10 Tf
+48 106 Td (8.4 Falla de proveedor, nube, conectividad o energía) Tj
+ET
+BT
+/F1 9 Tf
+48 87 Td (• Confirmar servicios y procesos dependientes con inventario/contrato; registrar número de) Tj
+ET
+BT
+/F1 9 Tf
+48 75 Td (caso del proveedor y compromiso contractual vigente.) Tj
+ET
+BT
+/F1 9 Tf
+48 63 Td (• Activar alternativas manuales solo si están aprobadas, protegen datos y tienen dueño.) Tj
+ET
+BT
+/F1 8 Tf
+48 28 Td (Borrador académico — validar y aprobar antes de uso operativo) Tj
+ET
+BT
+/F1 8 Tf
+540 28 Td (6) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 5195 >>
+stream
+BT
+/F1 8 Tf
+48 815 Td
+(UNAP | Propuesta de contingencia ciberseguridad) Tj
+ET
+BT
+/F2 15 Tf
+48 785 Td
+(Plan de contingencia de ciberseguridad y continuidad operativa) Tj
+ET
+BT
+/F1 9 Tf
+48 756 Td (• Acordar actualización y recuperación con el proveedor por contacto contractual) Tj
+ET
+BT
+/F1 9 Tf
+48 744 Td (verificado. Mantener decisiones de la UNAP bajo liderazgo institucional.) Tj
+ET
+BT
+/F1 9 Tf
+48 732 Td (• Tras retorno, validar integridad, transacciones pendientes y controles de acceso.) Tj
+ET
+BT
+/F1 9 Tf
+48 720 Td (Documentar dependencias y acciones contractuales.) Tj
+ET
+BT
+/F2 10 Tf
+48 702 Td (8.5 Sospecha de exposición de datos personales) Tj
+ET
+BT
+/F1 9 Tf
+48 683 Td (• Limitar la distribución del reporte al grupo necesario; conservar hechos y evidencia de) Tj
+ET
+BT
+/F1 9 Tf
+48 671 Td (forma controlada.) Tj
+ET
+BT
+/F1 9 Tf
+48 659 Td (• Informar a asesoría jurídica y al responsable/Oficial de Datos Personales designado por) Tj
+ET
+BT
+/F1 9 Tf
+48 647 Td (norma vigente.) Tj
+ET
+BT
+/F1 9 Tf
+48 635 Td (• Identificar categorías y volumen solo mediante personal autorizado y con minimización de) Tj
+ET
+BT
+/F1 9 Tf
+48 623 Td (datos.) Tj
+ET
+BT
+/F1 9 Tf
+48 611 Td (• No notificar públicamente ni contactar titulares desde equipos/canales no aprobados;) Tj
+ET
+BT
+/F1 9 Tf
+48 599 Td (asesoría jurídica determina obligaciones, destinatarios y plazos conforme a normativa) Tj
+ET
+BT
+/F1 9 Tf
+48 587 Td (vigente.) Tj
+ET
+BT
+/F1 9 Tf
+48 575 Td (• Mantener una cronología de medidas para proteger a titulares y documentar la decisión de) Tj
+ET
+BT
+/F1 9 Tf
+48 563 Td (notificar o no.) Tj
+ET
+BT
+/F2 10 Tf
+48 545 Td (8.6 Inconsistencia de notas, matrículas, expedientes o pagos) Tj
+ET
+BT
+/F1 9 Tf
+48 526 Td (• Tratar la integridad como prioridad; detener de forma acotada la transacción afectada si) Tj
+ET
+BT
+/F1 9 Tf
+48 514 Td (así lo decide el dueño y la autoridad técnica.) Tj
+ET
+BT
+/F1 9 Tf
+48 502 Td (• Conservar registros de cambio y conciliaciones; separar errores de sincronización,) Tj
+ET
+BT
+/F1 9 Tf
+48 490 Td (cambios autorizados y alteración no autorizada.) Tj
+ET
+BT
+/F1 9 Tf
+48 478 Td (• El dueño de proceso define fuente autorizada y controles de conciliación; OTI restaura) Tj
+ET
+BT
+/F1 9 Tf
+48 466 Td (solo tras verificar procedencia e integridad.) Tj
+ET
+BT
+/F1 9 Tf
+48 454 Td (• Informar a usuarios afectados mediante canal aprobado si hay impacto confirmado y) Tj
+ET
+BT
+/F1 9 Tf
+48 442 Td (proporcionar alternativa segura.) Tj
+ET
+BT
+/F2 11 Tf
+48 422 Td (9. Continuidad académica y administrativa) Tj
+ET
+BT
+/F1 9 Tf
+48 401 Td (Cada dueño de proceso prepara una ficha aprobada con: actividad esencial, periodo de mayor) Tj
+ET
+BT
+/F1 9 Tf
+48 389 Td (criticidad, impacto máximo tolerable, responsables, alternativa manual/temporal, datos que) Tj
+ET
+BT
+/F1 9 Tf
+48 377 Td (se registran, control de acceso, procedimiento de reconciliación y condición para) Tj
+ET
+BT
+/F1 9 Tf
+48 365 Td (finalizar la alternativa.) Tj
+ET
+BT
+/F1 9 Tf
+48 347 Td (La alternativa manual no debe usar cuentas compartidas, hojas públicas ni canales) Tj
+ET
+BT
+/F1 9 Tf
+48 335 Td (personales no autorizados para distribuir información académica o personal. Al recuperar) Tj
+ET
+BT
+/F1 9 Tf
+48 323 Td (el servicio, conciliar folios/transacciones con doble revisión cuando corresponda y) Tj
+ET
+BT
+/F1 9 Tf
+48 311 Td (documentar discrepancias.) Tj
+ET
+BT
+/F1 9 Tf
+48 293 Td (La prioridad inicial de CABACI sirve como hipótesis de trabajo:) Tj
+ET
+BT
+/F1 9 Tf
+48 275 Td (1. **Alta/crítica a validar:** procesos que soportan matrícula, notas, identidad, pagos o) Tj
+ET
+BT
+/F1 9 Tf
+48 263 Td (registros oficiales, en especial durante periodos de alta demanda.) Tj
+ET
+BT
+/F1 9 Tf
+48 251 Td (2. **Media/alta según función:** Campus Virtual e Intranet; valorar cada función y datos) Tj
+ET
+BT
+/F1 9 Tf
+48 239 Td (reales, no la URL como unidad única.) Tj
+ET
+BT
+/F1 9 Tf
+48 227 Td (3. **Impacto institucional/reputacional:** portal y publicación de avisos oficiales;) Tj
+ET
+BT
+/F1 9 Tf
+48 215 Td (considerar integridad y disponibilidad.) Tj
+ET
+BT
+/F1 9 Tf
+48 203 Td (4. **Transversales:** correo, autenticación, DNS, red, respaldos y proveedores pueden) Tj
+ET
+BT
+/F1 9 Tf
+48 191 Td (elevar la prioridad si permiten acceder/recuperar otros servicios.) Tj
+ET
+BT
+/F1 9 Tf
+48 173 Td (No se declara ningún servicio como técnicamente evaluado o actualmente crítico hasta que) Tj
+ET
+BT
+/F1 9 Tf
+48 161 Td (sus dueños aprueben la valoración.) Tj
+ET
+BT
+/F2 11 Tf
+48 141 Td (10. Recuperación, respaldo y objetivos de servicio) Tj
+ET
+BT
+/F1 9 Tf
+48 120 Td (Para cada servicio se acordarán, antes de un incidente:) Tj
+ET
+BT
+/F1 9 Tf
+48 102 Td (• **RTO:** tiempo objetivo de recuperación, aprobado por dueño de proceso y autoridad.) Tj
+ET
+BT
+/F1 9 Tf
+48 90 Td (• **RPO:** pérdida de datos tolerable, aprobada por el dueño de la información.) Tj
+ET
+BT
+/F1 9 Tf
+48 78 Td (• Ubicación, custodio, frecuencia, retención y protección contra alteración/borrado de las) Tj
+ET
+BT
+/F1 9 Tf
+48 66 Td (copias.) Tj
+ET
+BT
+/F1 9 Tf
+48 54 Td (• Dependencias y orden de recuperación; proveedor, contacto contractual y alternativa.) Tj
+ET
+BT
+/F1 8 Tf
+48 28 Td (Borrador académico — validar y aprobar antes de uso operativo) Tj
+ET
+BT
+/F1 8 Tf
+540 28 Td (7) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 5136 >>
+stream
+BT
+/F1 8 Tf
+48 815 Td
+(UNAP | Propuesta de contingencia ciberseguridad) Tj
+ET
+BT
+/F2 15 Tf
+48 785 Td
+(Plan de contingencia de ciberseguridad y continuidad operativa) Tj
+ET
+BT
+/F1 9 Tf
+48 756 Td (• Evidencia de última restauración exitosa y responsable de probarla.) Tj
+ET
+BT
+/F1 9 Tf
+48 744 Td (• Procedimiento de conciliación de datos después de un periodo fuera de línea.) Tj
+ET
+BT
+/F1 9 Tf
+48 726 Td (La regla 3-2-1 mencionada por CABACI es una base de diseño, no una prueba de respaldo) Tj
+ET
+BT
+/F1 9 Tf
+48 714 Td (existente ni especificación suficiente por sí sola. Complementar con) Tj
+ET
+BT
+/F1 9 Tf
+48 702 Td (aislamiento/protección y pruebas de restauración acordes al riesgo. No fijar objetivos) Tj
+ET
+BT
+/F1 9 Tf
+48 690 Td (numéricos por este plan.) Tj
+ET
+BT
+/F1 9 Tf
+48 672 Td (**Criterios mínimos de aceptación de recuperación:** dueño funcional confirma que el) Tj
+ET
+BT
+/F1 9 Tf
+48 660 Td (servicio cumple la función; usuarios/roles de prueba autorizados confirman el flujo) Tj
+ET
+BT
+/F1 9 Tf
+48 648 Td (esencial; datos reconciliados según evidencia; accesos privilegiados revisados; monitoreo) Tj
+ET
+BT
+/F1 9 Tf
+48 636 Td (y alternativa de reversa listos; riesgo residual registrado.) Tj
+ET
+BT
+/F2 11 Tf
+48 616 Td (11. Comunicación y coordinación) Tj
+ET
+BT
+/F2 10 Tf
+48 595 Td (11.1 Reglas) Tj
+ET
+BT
+/F1 9 Tf
+48 576 Td (• Mantener un registro de situación único y con hora de última actualización.) Tj
+ET
+BT
+/F1 9 Tf
+48 564 Td (• Designar portavoz por autoridad. El personal no publica en redes o medios de) Tj
+ET
+BT
+/F1 9 Tf
+48 552 Td (comunicación como vocero institucional sin autorización.) Tj
+ET
+BT
+/F1 9 Tf
+48 540 Td (• Compartir solo lo necesario para proteger personas y operaciones. No difundir) Tj
+ET
+BT
+/F1 9 Tf
+48 528 Td (credenciales, tokens, datos personales, configuraciones sensibles ni evidencia sin) Tj
+ET
+BT
+/F1 9 Tf
+48 516 Td (autorización.) Tj
+ET
+BT
+/F1 9 Tf
+48 504 Td (• Usar canal alternativo aprobado si el sistema primario está comprometido; probarlo antes) Tj
+ET
+BT
+/F1 9 Tf
+48 492 Td (de un incidente.) Tj
+ET
+BT
+/F1 9 Tf
+48 480 Td (• En cada aviso especificar servicio/alcance confirmado, impacto, acción recomendada al) Tj
+ET
+BT
+/F1 9 Tf
+48 468 Td (usuario, alternativa, próxima actualización y dónde solicitar asistencia.) Tj
+ET
+BT
+/F2 10 Tf
+48 450 Td (11.2 Plantilla de aviso inicial) Tj
+ET
+BT
+/F1 9 Tf
+48 431 Td (**Estado:** [en evaluación / interrupción / recuperación parcial]) Tj
+ET
+BT
+/F1 9 Tf
+48 419 Td (**Servicios afectados:** [lista confirmada]) Tj
+ET
+BT
+/F1 9 Tf
+48 407 Td (**Impacto confirmado:** [descripción breve, sin datos personales]) Tj
+ET
+BT
+/F1 9 Tf
+48 395 Td (**Qué debe hacer el usuario:** [instrucción aprobada; no enviar claves/códigos]) Tj
+ET
+BT
+/F1 9 Tf
+48 383 Td (**Alternativa autorizada:** [canal/proceso aprobado]) Tj
+ET
+BT
+/F1 9 Tf
+48 371 Td (**Próxima actualización:** [hora y canal]) Tj
+ET
+BT
+/F1 9 Tf
+48 359 Td (**Contacto institucional confirmado:** [completar por Comunicaciones/OTI]) Tj
+ET
+BT
+/F1 9 Tf
+48 341 Td (No completar teléfonos/correos ni publicar hasta verificar titularidad, vigencia y) Tj
+ET
+BT
+/F1 9 Tf
+48 329 Td (autorización.) Tj
+ET
+BT
+/F2 11 Tf
+48 309 Td (12. Registro, evidencia y protección de información) Tj
+ET
+BT
+/F1 9 Tf
+48 288 Td (La bitácora debe registrar identificador, quién reporta, hechos observados, cronología,) Tj
+ET
+BT
+/F1 9 Tf
+48 276 Td (clasificación, sistemas confirmados, decisiones, aprobador, medidas, proveedores,) Tj
+ET
+BT
+/F1 9 Tf
+48 264 Td (comunicaciones, notificaciones legales, restauraciones, aceptación y acciones pendientes.) Tj
+ET
+BT
+/F1 9 Tf
+48 246 Td (El acceso se restringe por función; se almacena en un repositorio aprobado con control de) Tj
+ET
+BT
+/F1 9 Tf
+48 234 Td (acceso, respaldo y retención definidos. Registrar acceso y transferencia de evidencias.) Tj
+ET
+BT
+/F1 9 Tf
+48 222 Td (Separar material de investigación de mensajes de amplia distribución. La cadena de) Tj
+ET
+BT
+/F1 9 Tf
+48 210 Td (custodia y conservación las establece personal competente conforme a las reglas) Tj
+ET
+BT
+/F1 9 Tf
+48 198 Td (institucionales y legales. No incorporar contraseñas, llaves privadas, códigos MFA o) Tj
+ET
+BT
+/F1 9 Tf
+48 186 Td (secretos técnicos al expediente general.) Tj
+ET
+BT
+/F2 11 Tf
+48 166 Td (13. Ejercicios, medición y mantenimiento) Tj
+ET
+BT
+/F1 9 Tf
+48 145 Td (Antes de aprobar, realizar una revisión de mesa con OTI, dueño de un servicio académico,) Tj
+ET
+BT
+/F1 9 Tf
+48 133 Td (comunicaciones, asesoría jurídica/privacidad y proveedor pertinente. Simular pérdida de un) Tj
+ET
+BT
+/F1 9 Tf
+48 121 Td (servicio sin usar infraestructura real ni datos personales. Después, practicar una) Tj
+ET
+BT
+/F1 9 Tf
+48 109 Td (restauración con autorización y alcance seguros.) Tj
+ET
+BT
+/F1 9 Tf
+48 91 Td (Indicadores sugeridos, derivados del PDF CABACI:) Tj
+ET
+BT
+/F1 9 Tf
+48 73 Td (• porcentaje de servicios prioritarios con dueño, suplente y ficha validados;) Tj
+ET
+BT
+/F1 9 Tf
+48 61 Td (• porcentaje de servicios críticos con RTO/RPO aprobados y dependencias documentadas;) Tj
+ET
+BT
+/F1 8 Tf
+48 28 Td (Borrador académico — validar y aprobar antes de uso operativo) Tj
+ET
+BT
+/F1 8 Tf
+540 28 Td (8) Tj
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 5151 >>
+stream
+BT
+/F1 8 Tf
+48 815 Td
+(UNAP | Propuesta de contingencia ciberseguridad) Tj
+ET
+BT
+/F2 15 Tf
+48 785 Td
+(Plan de contingencia de ciberseguridad y continuidad operativa) Tj
+ET
+BT
+/F1 9 Tf
+48 756 Td (• porcentaje de restauraciones planificadas que se completaron y aceptaron;) Tj
+ET
+BT
+/F1 9 Tf
+48 744 Td (• tiempo entre primer reporte y asignación del coordinador, medido en) Tj
+ET
+BT
+/F1 9 Tf
+48 732 Td (ejercicios/incidentes;) Tj
+ET
+BT
+/F1 9 Tf
+48 720 Td (• porcentaje de acciones correctivas cerradas en la fecha acordada;) Tj
+ET
+BT
+/F1 9 Tf
+48 708 Td (• porcentaje de contactos/canales alternativos comprobados durante el ciclo;) Tj
+ET
+BT
+/F1 9 Tf
+48 696 Td (• antigüedad de validación del inventario de proveedores y servicios críticos.) Tj
+ET
+BT
+/F1 9 Tf
+48 678 Td (Definir línea base y metas con responsables. No usar una sola puntuación para ocultar) Tj
+ET
+BT
+/F1 9 Tf
+48 666 Td (fallas graves.) Tj
+ET
+BT
+/F1 9 Tf
+48 648 Td (Revisar el documento al menos en el ciclo que apruebe la Universidad y después de) Tj
+ET
+BT
+/F1 9 Tf
+48 636 Td (incidentes, cambios relevantes de servicios/proveedores, reorganización o cambios) Tj
+ET
+BT
+/F1 9 Tf
+48 624 Td (normativos. Cada cambio requiere propietario, aprobador, fecha efectiva, historial y) Tj
+ET
+BT
+/F1 9 Tf
+48 612 Td (distribución a roles pertinentes.) Tj
+ET
+BT
+/F2 11 Tf
+48 592 Td (14. Activación y cierre: lista breve) Tj
+ET
+BT
+/F2 10 Tf
+48 571 Td (Al recibir un reporte) Tj
+ET
+BT
+/F1 9 Tf
+48 552 Td (• [ ] Proteger a personas; registrar hora, servicio, síntomas y canal.) Tj
+ET
+BT
+/F1 9 Tf
+48 540 Td (• [ ] No pedir contraseñas, códigos ni datos personales innecesarios.) Tj
+ET
+BT
+/F1 9 Tf
+48 528 Td (• [ ] Informar al canal institucional designado y guardar número de incidente.) Tj
+ET
+BT
+/F1 9 Tf
+48 516 Td (• [ ] Preservar información/evidencia; no borrar ni probar el sistema.) Tj
+ET
+BT
+/F1 9 Tf
+48 504 Td (• [ ] Identificar dueño funcional, responsable técnico y posible proveedor.) Tj
+ET
+BT
+/F1 9 Tf
+48 492 Td (• [ ] Clasificar nivel y elevar si hay datos personales, privilegios, integridad académica) Tj
+ET
+BT
+/F1 9 Tf
+48 480 Td (o posible propagación.) Tj
+ET
+BT
+/F1 9 Tf
+48 468 Td (• [ ] Elegir canal alternativo si un portal/correo está afectado.) Tj
+ET
+BT
+/F2 10 Tf
+48 450 Td (Antes de declarar recuperado) Tj
+ET
+BT
+/F1 9 Tf
+48 431 Td (• [ ] Dueño del proceso acepta servicio y datos conciliados.) Tj
+ET
+BT
+/F1 9 Tf
+48 419 Td (• [ ] Se comprobaron accesos, dependencias, registro y monitoreo.) Tj
+ET
+BT
+/F1 9 Tf
+48 407 Td (• [ ] Alternativa manual termina con reconciliación documentada.) Tj
+ET
+BT
+/F1 9 Tf
+48 395 Td (• [ ] Asesoría jurídica/privacidad evaluó notificaciones y obligaciones.) Tj
+ET
+BT
+/F1 9 Tf
+48 383 Td (• [ ] Comunicaciones confirma el mensaje de recuperación.) Tj
+ET
+BT
+/F1 9 Tf
+48 371 Td (• [ ] Se asignaron causa pendiente, riesgo residual y mejoras con responsable/fecha.) Tj
+ET
+BT
+/F2 11 Tf
+48 351 Td (15. Referencias legales e institucionales) Tj
+ET
+BT
+/F1 9 Tf
+48 330 Td (El PDF CABACI menciona como marco de referencia la Ley N.° 27658, el D. Leg. N.° 1412 y) Tj
+ET
+BT
+/F1 9 Tf
+48 318 Td (D.S. N.° 029-2021-PCM, la Ley N.° 29733 y D.S. N.° 016-2024-JUS, la Ley N.° 30096 y la Ley) Tj
+ET
+BT
+/F1 9 Tf
+48 306 Td (N.° 30220. No identifica artículos específicos; este plan no inventa citas. La) Tj
+ET
+BT
+/F1 9 Tf
+48 294 Td (aplicabilidad, texto consolidado y obligaciones de notificación deben ser confirmados por) Tj
+ET
+BT
+/F1 9 Tf
+48 282 Td (asesoría jurídica en la fecha del incidente.) Tj
+ET
+BT
+/F1 9 Tf
+48 264 Td (La R.R. N.° 0538-2024-R-UNA se usa como referencia institucional de gobierno digital y) Tj
+ET
+BT
+/F1 9 Tf
+48 252 Td (funciones relacionadas con seguridad/SGSI. Su vigencia y composición actual del Comité) Tj
+ET
+BT
+/F1 9 Tf
+48 240 Td (requieren confirmación. Las fichas y enlaces oficiales se adjuntan.) Tj
+ET
+BT
+/F1 9 Tf
+48 222 Td (**Fuentes públicas adjuntas:** PDF CABACI original; R.R. 0538-2024-R-UNA; Leyes 29733 y) Tj
+ET
+BT
+/F1 9 Tf
+48 210 Td (30220; D. Leg. 1412 y Ley 30096. La copia de una norma de origen no es una versión) Tj
+ET
+BT
+/F1 9 Tf
+48 198 Td (consolidada de sus modificatorias.) Tj
+ET
+BT
+/F2 11 Tf
+48 178 Td (16. Aprobación institucional pendiente) Tj
+ET
+BT
+/F1 9 Tf
+48 157 Td (Antes de entrar en vigor se requiere completar y aprobar, como mínimo:) Tj
+ET
+BT
+/F1 9 Tf
+48 139 Td (• autoridad patrocinadora, propietario del plan, coordinador y suplentes;) Tj
+ET
+BT
+/F1 9 Tf
+48 127 Td (• canales primario y alternativo, árbol de escalamiento y contactos comprobados;) Tj
+ET
+BT
+/F1 9 Tf
+48 115 Td (• catálogo real de servicios y dueños, inventario de datos/dependencias/proveedores;) Tj
+ET
+BT
+/F1 9 Tf
+48 103 Td (• criterios institucionales de activación, RTO/RPO y alternativas académicas;) Tj
+ET
+BT
+/F1 9 Tf
+48 91 Td (• procedimientos de respaldo/recuperación, evidencia y cambios;) Tj
+ET
+BT
+/F1 9 Tf
+48 79 Td (• revisión jurídica/privacidad, aprobador, fecha efectiva y calendario de ejercicios.) Tj
+ET
+BT
+/F1 8 Tf
+48 61 Td (Revisión/aprobación   |   Nombre/cargo   |   Firma/constancia   |   Fecha) Tj
+ET
+BT
+/F1 8 Tf
+48 28 Td (Borrador académico — validar y aprobar antes de uso operativo) Tj
+ET
+BT
+/F1 8 Tf
+540 28 Td (9) Tj
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 928 >>
+stream
+BT
+/F1 8 Tf
+48 815 Td
+(UNAP | Propuesta de contingencia ciberseguridad) Tj
+ET
+BT
+/F2 15 Tf
+48 785 Td
+(Plan de contingencia de ciberseguridad y continuidad operativa) Tj
+ET
+BT
+/F1 8 Tf
+48 756 Td (---  |  ---  |  ---  |  ---) Tj
+ET
+BT
+/F1 8 Tf
+48 746 Td (Autoridad patrocinadora   |   Por designar   |   Por aprobar   |   Por completar) Tj
+ET
+BT
+/F1 8 Tf
+48 736 Td (OTI / responsable técnico   |   Por designar   |   Por aprobar   |   Por completar) Tj
+ET
+BT
+/F1 8 Tf
+48 726 Td (Seguridad de la Información   |   Por confirmar   |   Por aprobar   |   Por completar) Tj
+ET
+BT
+/F1 8 Tf
+48 716 Td (Asesoría jurídica / privacidad   |   Por designar   |   Por aprobar   |   Por completar) Tj
+ET
+BT
+/F1 8 Tf
+48 706 Td (Dueños de procesos académicos   |   Por designar   |   Por aprobar   |   Por completar) Tj
+ET
+BT
+/F1 8 Tf
+48 28 Td (Borrador académico — validar y aprobar antes de uso operativo) Tj
+ET
+BT
+/F1 8 Tf
+540 28 Td (10) Tj
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 23 0 R >>
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000184 00000 n 
+0000000281 00000 n 
+0000000383 00000 n 
+0000005470 00000 n 
+0000005606 00000 n 
+0000011610 00000 n 
+0000011746 00000 n 
+0000017375 00000 n 
+0000017512 00000 n 
+0000023854 00000 n 
+0000023992 00000 n 
+0000029390 00000 n 
+0000029528 00000 n 
+0000035000 00000 n 
+0000035138 00000 n 
+0000040386 00000 n 
+0000040524 00000 n 
+0000045713 00000 n 
+0000045851 00000 n 
+0000051055 00000 n 
+0000051193 00000 n 
+0000052173 00000 n 
+trailer
+<< /Size 25 /Root 1 0 R >>
+startxref
+52311
+%%EOF

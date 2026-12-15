@@ -1,5 +1,8 @@
 plugins {
     id("com.android.application")
+    // START: FlutterFire Configuration
+    id("com.google.gms.google-services")
+    // END: FlutterFire Configuration
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
@@ -8,6 +11,8 @@ android {
     namespace = "com.example.apk"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
+    manifestPlaceholders["GOOGLE_MAPS_API_KEY"] =
+        System.getenv("GOOGLE_MAPS_API_KEY") ?: ""
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

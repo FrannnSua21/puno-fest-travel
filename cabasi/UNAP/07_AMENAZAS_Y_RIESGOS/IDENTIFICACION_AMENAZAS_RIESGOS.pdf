@@ -1,0 +1,234 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 4843 >>
+stream
+BT
+/F1 8 Tf
+48 815 Td
+(UNAP | Propuesta de contingencia ciberseguridad) Tj
+ET
+BT
+/F2 15 Tf
+48 785 Td
+(Identificación de amenazas y riesgos digitales) Tj
+ET
+BT
+/F2 13 Tf
+48 753 Td (Identificación de amenazas y riesgos digitales para la UNAP) Tj
+ET
+BT
+/F2 11 Tf
+48 728 Td (Evidencia oficial) Tj
+ET
+BT
+/F1 9 Tf
+48 707 Td (La Alerta Integrada N.° 221-2026-CNSD de la PCM, publicada el 9 de noviembre de 2026,) Tj
+ET
+BT
+/F1 9 Tf
+48 695 Td (reporta en su página 4 una vulnerabilidad en SonicWall SonicOS SSLVPN \(CVE-2026-19868\) que) Tj
+ET
+BT
+/F1 9 Tf
+48 683 Td (permite eludir autenticación SAML y potencialmente MFA. Su índice enumera además) Tj
+ET
+BT
+/F1 9 Tf
+48 671 Td (vulnerabilidades en WooCommerce, Linux, OpenSSH y Microsoft Paint.) Tj
+ET
+BT
+/F1 9 Tf
+48 653 Td (La Alerta Integrada N.° 220-2026-CNSD de la PCM, publicada el 7 de noviembre de 2026,) Tj
+ET
+BT
+/F1 9 Tf
+48 641 Td (trata en su página 4 vulnerabilidades de omisión de autorización e inyección de comandos) Tj
+ET
+BT
+/F1 9 Tf
+48 629 Td (en determinados productos Barracuda. Su índice enumera además vulnerabilidades en) Tj
+ET
+BT
+/F1 9 Tf
+48 617 Td (WordPress y WebKit.) Tj
+ET
+BT
+/F1 9 Tf
+48 599 Td (Estas alertas documentan amenazas del entorno digital; no prueban que la UNAP use dichos) Tj
+ET
+BT
+/F1 9 Tf
+48 587 Td (productos, esté expuesta o haya sufrido incidentes. No constituyen una estadística) Tj
+ET
+BT
+/F1 9 Tf
+48 575 Td (institucional.) Tj
+ET
+BT
+/F2 11 Tf
+48 555 Td (Riesgos condicionales — evaluación pendiente) Tj
+ET
+BT
+/F2 10 Tf
+48 534 Td (R-01 — Elusión de autenticación/MFA en SonicWall SSLVPN) Tj
+ET
+BT
+/F1 9 Tf
+48 515 Td (Fuente: CNSD 221-2026, página 4; CVE-2026-19868. Si la UNAP usa una versión afectada) Tj
+ET
+BT
+/F1 9 Tf
+48 503 Td (expuesta, podría ocurrir acceso remoto no autorizado a identidad o servicios dependientes.) Tj
+ET
+BT
+/F1 9 Tf
+48 491 Td (Impacto potencial: confidencialidad, integridad, disponibilidad y continuidad.) Tj
+ET
+BT
+/F1 9 Tf
+48 479 Td (Probabilidad y nivel UNAP: no evaluados; producto y exposición no confirmados.) Tj
+ET
+BT
+/F1 9 Tf
+48 461 Td (Validar inventario de acceso remoto, versión, configuración, exposición y actualización) Tj
+ET
+BT
+/F1 9 Tf
+48 449 Td (aplicada.) Tj
+ET
+BT
+/F2 10 Tf
+48 431 Td (R-02 — Omisión de autorización/inyección de comandos en productos Barracuda) Tj
+ET
+BT
+/F1 9 Tf
+48 412 Td (Fuente: CNSD 220-2026, página 4. Si un componente afectado está en uso y es alcanzable,) Tj
+ET
+BT
+/F1 9 Tf
+48 400 Td (podría comprometerse el componente y sus servicios dependientes. Impacto potencial: acceso) Tj
+ET
+BT
+/F1 9 Tf
+48 388 Td (no autorizado, alteración o interrupción. Probabilidad y nivel UNAP: no evaluados;) Tj
+ET
+BT
+/F1 9 Tf
+48 376 Td (producto y exposición no confirmados.) Tj
+ET
+BT
+/F1 9 Tf
+48 358 Td (Validar inventario de productos, versión, exposición, avisos del fabricante y remediación.) Tj
+ET
+BT
+/F2 10 Tf
+48 340 Td (R-03 — Explotación de vulnerabilidades en sistemas y aplicaciones) Tj
+ET
+BT
+/F1 9 Tf
+48 321 Td (Fuente: CNSD 220/221-2026, que enumera productos concretos, entre ellos Linux, OpenSSH,) Tj
+ET
+BT
+/F1 9 Tf
+48 309 Td (WordPress/WooCommerce y WebKit. Si un activo universitario vulnerable está expuesto y sin) Tj
+ET
+BT
+/F1 9 Tf
+48 297 Td (mitigación, su explotación podría interrumpir servicios o alterar información. Impacto) Tj
+ET
+BT
+/F1 9 Tf
+48 285 Td (potencial: interrupción académica/administrativa, pérdida de integridad o acceso no) Tj
+ET
+BT
+/F1 9 Tf
+48 273 Td (autorizado. Probabilidad y nivel UNAP: no evaluados; activos y parches no confirmados.) Tj
+ET
+BT
+/F1 9 Tf
+48 255 Td (Validar inventario de activos y versiones, criticidad, exposición, estado de parches y) Tj
+ET
+BT
+/F1 9 Tf
+48 243 Td (telemetría autorizada.) Tj
+ET
+BT
+/F2 11 Tf
+48 223 Td (Método) Tj
+ET
+BT
+/F1 9 Tf
+48 202 Td (No se asigna probabilidad numérica ni nivel inherente o residual sin inventario) Tj
+ET
+BT
+/F1 9 Tf
+48 190 Td (institucional, configuración, datos de exposición y controles verificados. La OTI y los) Tj
+ET
+BT
+/F1 9 Tf
+48 178 Td (responsables designados deben cruzar las alertas con el inventario autorizado; valorar el) Tj
+ET
+BT
+/F1 9 Tf
+48 166 Td (riesgo según el método institucional aprobado, definir propietario, tratamiento y riesgo) Tj
+ET
+BT
+/F1 9 Tf
+48 154 Td (residual. Toda verificación técnica requiere autorización y alcance institucional.) Tj
+ET
+BT
+/F2 11 Tf
+48 134 Td (Fuentes oficiales) Tj
+ET
+BT
+/F1 9 Tf
+48 113 Td (• PCM/CNSD, Alerta Integrada N.° 221-2026, PDF original adjunto: ALERTA_CNSD_221-2026.pdf.) Tj
+ET
+BT
+/F1 9 Tf
+48 101 Td (• PCM/CNSD, Alerta Integrada N.° 220-2026, PDF original adjunto: ALERTA_CNSD_220-2026.pdf.) Tj
+ET
+BT
+/F1 9 Tf
+48 89 Td (• Portal de informes de la PCM: https://www.gob.pe/institucion/pcm/informes-publicaciones) Tj
+ET
+BT
+/F1 8 Tf
+48 28 Td (Borrador académico — validar y aprobar antes de uso operativo) Tj
+ET
+BT
+/F1 8 Tf
+540 28 Td (1) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000005215 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5351
+%%EOF

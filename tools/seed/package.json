@@ -1,0 +1,13 @@
+{
+  "name": "puno-fest-seed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-only Firebase seed utility for PUNO FEST",
+  "main": "seed.js",
+  "scripts": {
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

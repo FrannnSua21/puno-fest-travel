@@ -1,0 +1,264 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 3295 >>
+stream
+BT
+/F1 10 Tf
+48 790 Td
+14 TL
+(Expediente documental — Primera etapa de la metodología CABACI - UNAP) Tj
+T*
+(==================================================) Tj
+T*
+() Tj
+T*
+(**Documento base:** `01_DOCUMENTO_ORIGINAL/documento_original.pdf` \(36 páginas físicas;) Tj
+T*
+(fechado 6 de octubre de 2026\).) Tj
+T*
+(**Fecha de recopilación:** 9 de noviembre de 2026.) Tj
+T*
+(**Alcance:** análisis página por página, rastreo de referencias nombradas, adquisición) Tj
+T*
+(de fuentes oficiales descargables y documentación explícita de lo que no se pudo) Tj
+T*
+(localizar/verificar.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(HALLAZGOS PRINCIPALES Y LÍMITES) Tj
+T*
+() Tj
+T*
+(• El PDF no contiene una bibliografía final con URLs bibliográficas, ni cita) Tj
+T*
+(artículos/incisos/numerales específicos de las leyes. Nombra siete normas peruanas; las) Tj
+T*
+(páginas de uso y detalles están en las fichas y la matriz.) Tj
+T*
+(• Se descargaron cinco documentos PDF del repositorio oficial del Congreso: Leyes 27658,) Tj
+T*
+(29733, 30096 y 30220, y D. Leg. 1412. Son documentos oficiales de origen; el texto) Tj
+T*
+(extraído no permitió leer artículos por ser escaneos. No son consolidaciones de) Tj
+T*
+(modificatorias.) Tj
+T*
+(• No se descargó el texto oficial directo de los D.S. 029-2021-PCM ni 016-2024-JUS. Se) Tj
+T*
+(indica el portal oficial de El Peruano y los portales ministeriales para localizarlos.) Tj
+T*
+(• No se atribuyen artículos como usados: el PDF no menciona números de artículos,) Tj
+T*
+(incisos o disposiciones. Tampoco se declara vigencia consolidada: se requiere comprobar) Tj
+T*
+(modificatorias y texto vigente con asesoría jurídica.) Tj
+T*
+(• El PDF no proporciona evidencia institucional de controles, proveedores, arquitectura,) Tj
+T*
+(activos, pólizas o canales de respuesta. Los casos y las tablas son expresamente) Tj
+T*
+(propuestas/ilustraciones.) Tj
+T*
+(• Se identificaron 14 tablas y una figura conceptual; no se encontraron datasets) Tj
+T*
+(estadísticos ni anexos independientes.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(CONTENIDO DE CADA CARPETA) Tj
+T*
+() Tj
+T*
+(• `00_LEEME/`: esta guía en Markdown y PDF.) Tj
+T*
+(• `01_DOCUMENTO_ORIGINAL/`: el PDF recibido y el prompt que describe la tarea.) Tj
+T*
+(• `02_LEYES_Y_NORMATIVAS/`: índice de siete normas, siete fichas individuales y cinco) Tj
+T*
+(PDFs oficiales descargados. Las fichas de reglamentos explican cómo consultar los textos) Tj
+T*
+(no descargados.) Tj
+T*
+(• `03_REGLAMENTOS_Y_DIRECTIVAS/`: reglamentos citados y límites de localización;) Tj
+T*
+(constancia de que no se identifican resoluciones/directivas internas concretas.) Tj
+T*
+(• `04_FUENTES_BIBLIOGRAFICAS/`: referencias técnicas, URLs, ediciones conocidas,) Tj
+T*
+(reemplazos/estado editorial y PDFs NIST relacionados. No se incluye ISO con copyright) Tj
+T*
+(comercial.) Tj
+T*
+(• `05_INSTITUCIONES_Y_FUENTES_OFICIALES/`: instituciones y páginas públicas nombradas,) Tj
+T*
+(resultado de consulta y límite de lo que una portada pública permite concluir.) Tj
+T*
+(• `06_DATOS_TABLAS_Y_ANEXOS/`: inventario de tablas/figura y nota sobre datos/anexos.) Tj
+T*
+(• `07_REFERENCIAS_Y_ENLACES/`: lista de enlaces, estado de comprobación, bibliografía) Tj
+T*
+(reconstruida con cautela y matriz de trazabilidad de las 36 páginas físicas.) Tj
+T*
+ET
+BT
+/F1 8 Tf
+48 28 Td
+(Expediente CABACI - 1) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 2953 >>
+stream
+BT
+/F1 10 Tf
+48 790 Td
+14 TL
+(• `08_INVENTARIO_GENERAL/`: índice de archivos incluido y huellas SHA-256 de PDFs.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(CÓMO LEER LA MATRIZ) Tj
+T*
+() Tj
+T*
+(`07_REFERENCIAS_Y_ENLACES/MATRIZ_DE_TRAZABILIDAD.xlsx` tiene una fila por página física.) Tj
+T*
+(`Página impresa` refleja la paginación del documento \(página física menos seis desde el) Tj
+T*
+(inicio del cuerpo\); páginas preliminares se identifican como tales. La columna de) Tj
+T*
+(artículos dice `No indicado en el PDF` cuando la fuente se menciona pero no se cita una) Tj
+T*
+(disposición específica. Las filas sin fuente externa identificada se señalan así; no se) Tj
+T*
+(rellenan con documentos relacionados como si fueran fuentes usadas.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(ARCHIVOS NORMATIVOS Y FECHAS) Tj
+T*
+() Tj
+T*
+(Las fechas de publicación indicadas en el índice corresponden a los actos citados. El) Tj
+T*
+(repositorio del Congreso respondió con PDF para las cinco normas descargadas. Para los) Tj
+T*
+(dos decretos supremos se proporciona búsqueda oficial, no una copia no verificada. La) Tj
+T*
+(copia de una ley original no acredita por sí sola el estado jurídico consolidado en) Tj
+T*
+(2026.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(VERIFICACIÓN DE ENLACES) Tj
+T*
+() Tj
+T*
+(El reporte `ENLACES_OFICIALES.md` distingue respuestas exitosas, redirecciones, páginas) Tj
+T*
+(de autenticación y fallos de transporte. La comprobación de disponibilidad es puntual) Tj
+T*
+(\(9-11-2026\); no garantiza permanencia futura. Las URL originales completas de las claves) Tj
+T*
+(bibliográficas no están impresas en el PDF y, por tanto, la reconstrucción es explícita.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(ELEMENTOS NO CONSEGUIDOS O NO VERIFICABLES) Tj
+T*
+() Tj
+T*
+(1. PDF directo oficial de ambos reglamentos \(D.S. 029-2021-PCM y D.S. 016-2024-JUS\):) Tj
+T*
+(consultar El Peruano por número/año.) Tj
+T*
+(2. Resoluciones/directivas internas de UNA Puno: no se identifican por número/título y) Tj
+T*
+(no se presume que existan.) Tj
+T*
+(3. Artículos, incisos y numerales legales usados: el PDF no los cita.) Tj
+T*
+(4. Bibliografía y URLs originales: ausentes del PDF; se reconstruyeron títulos a partir) Tj
+T*
+(de claves internas.) Tj
+T*
+(5. Vigencia consolidada y modificatorias de las leyes: no determinadas.) Tj
+T*
+(6. Página principal UNA Puno y OCS Inventory: no se pudieron verificar desde esta) Tj
+T*
+(sesión; se conservan como referencias citadas y se anota el fallo.) Tj
+T*
+(7. Contratos, proveedores, datos estadísticos, anexos, arquitectura, inventario real,) Tj
+T*
+(contactos confirmados y póliza de ciberseguro: no localizados y el PDF no los presenta) Tj
+T*
+(como hechos comprobados.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(INTEGRIDAD) Tj
+T*
+() Tj
+T*
+(El inventario interno incluye el hash SHA-256 de cada PDF. El ZIP se entrega en la) Tj
+T*
+(carpeta `cabasi` como archivo hermano de esta carpeta y no se incluye a sí mismo dentro) Tj
+T*
+(del inventario.) Tj
+T*
+ET
+BT
+/F1 8 Tf
+48 28 Td
+(Expediente CABACI - 2) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000003571 00000 n 
+0000003697 00000 n 
+0000006702 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+6828
+%%EOF
