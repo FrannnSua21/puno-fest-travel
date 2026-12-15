@@ -4,6 +4,9 @@ import '../models/local_business.dart';
 import '../models/tourist_place.dart';
 import '../theme/app_colors.dart';
 import '../widgets/artwork_card.dart';
+import 'route_canvas.dart';
+
+import 'package:flutter/foundation.dart';
 
 class PlacesView extends StatefulWidget {
   const PlacesView({
@@ -23,11 +26,23 @@ class PlacesView extends StatefulWidget {
 
 class _PlacesViewState extends State<PlacesView> {
   int _selectedCategory = 0;
+  final _search = TextEditingController();
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
   final _categories = const ['Lugares', 'Hospedajes', 'Restaurantes'];
 
   @override
   Widget build(BuildContext context) {
+    final term = _search.text.toLowerCase().trim();
+    final filteredPlaces = widget.places
+        .where((p) => p.name.toLowerCase().contains(term))
+        .toList();
     final filteredBusinesses = widget.businesses
+        .where((p) => p.name.toLowerCase().contains(term))
         .where(
           (business) => _selectedCategory == 1
               ? business.type == BusinessType.hospedaje
@@ -44,8 +59,10 @@ class _PlacesViewState extends State<PlacesView> {
               'Explora Puno',
               style: TextStyle(
                 color: punoNavy,
-                fontSize: 26,
-                fontWeight: FontWeight.w900,
+                fontFamily: 'Lora',
+                letterSpacing: -.45,
+                fontSize: 28,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -57,11 +74,24 @@ class _PlacesViewState extends State<PlacesView> {
                 style: const TextStyle(color: Colors.redAccent, fontSize: 12),
               ),
             ),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(20, 0, 20, 17),
-            child: Text(
-              'Lugares y servicios para tu viaje.',
-              style: TextStyle(color: Color(0xFF7F8DA1)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 10),
+            child: TextField(
+              controller: _search,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(
+                isDense: true,
+                prefixIcon: const Icon(Icons.search_rounded),
+                hintText:
+                    'Buscar en ${_categories[_selectedCategory].toLowerCase()}',
+                suffixIcon: term.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: 'Borrar búsqueda',
+                        icon: const Icon(Icons.clear),
+                        onPressed: () => setState(_search.clear),
+                      ),
+              ),
             ),
           ),
           Padding(
@@ -73,15 +103,17 @@ class _PlacesViewState extends State<PlacesView> {
               ],
               selected: {_selectedCategory},
               showSelectedIcon: false,
-              onSelectionChanged: (selection) =>
-                  setState(() => _selectedCategory = selection.first),
+              onSelectionChanged: (selection) => setState(() {
+                _selectedCategory = selection.first;
+                _search.clear();
+              }),
               style: SegmentedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: punoNavy,
                 selectedBackgroundColor: punoBlue,
                 selectedForegroundColor: Colors.white,
                 textStyle: const TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -89,13 +121,29 @@ class _PlacesViewState extends State<PlacesView> {
           ),
           const SizedBox(height: 12),
           Expanded(
-            child: _selectedCategory == 0
+            child:
+                (_selectedCategory == 0
+                    ? filteredPlaces.isEmpty
+                    : filteredBusinesses.isEmpty)
+                ? const Center(
+                    child: Text('No hay resultados en esta categoría.'),
+                  )
+                : _selectedCategory == 0
                 ? ListView.separated(
                     padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-                    itemCount: widget.places.length,
+                    itemCount: filteredPlaces.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (context, index) {
-                      return _PlaceCard(place: widget.places[index]);
+                      final place = filteredPlaces[index];
+                      return InkWell(
+                        onTap: !kIsWeb || place.position == null
+                            ? null
+                            : () => showGooglePlace(
+                                context,
+                                '${place.position!.latitude},${place.position!.longitude}',
+                              ),
+                        child: _PlaceCard(place: place),
+                      );
                     },
                   )
                 : ListView.separated(
@@ -103,7 +151,16 @@ class _PlacesViewState extends State<PlacesView> {
                     itemCount: filteredBusinesses.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (context, index) {
-                      return _BusinessCard(business: filteredBusinesses[index]);
+                      final item = filteredBusinesses[index];
+                      return InkWell(
+                        onTap: !kIsWeb || item.position == null
+                            ? null
+                            : () => showGooglePlace(
+                                context,
+                                '${item.position!.latitude},${item.position!.longitude}',
+                              ),
+                        child: _BusinessCard(business: item),
+                      );
                     },
                   ),
           ),
@@ -128,20 +185,26 @@ class _PlaceCard extends StatelessWidget {
       subtitle: place.subtitle,
       detail: place.description,
       location: '${place.distance} del centro',
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.star_rounded, color: Color(0xFFFFB648), size: 16),
-          Text(
-            place.rating.toStringAsFixed(1),
-            style: const TextStyle(
-              color: punoNavy,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
+      trailing: place.rating == 0
+          ? const Icon(Icons.pin_drop_outlined, color: punoBlue, size: 18)
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.star_rounded,
+                  color: Color(0xFFB86B24),
+                  size: 16,
+                ),
+                Text(
+                  place.rating.toStringAsFixed(1),
+                  style: const TextStyle(
+                    color: punoNavy,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -161,21 +224,29 @@ class _BusinessCard extends StatelessWidget {
       subtitle: business.category,
       detail:
           '${business.neighborhood}  ·  ${business.price}  ·  ${business.distanceFromEvent}',
-      location: business.neighborhood,
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.star_rounded, color: Color(0xFFFFB648), size: 16),
-          Text(
-            business.rating.toStringAsFixed(1),
-            style: const TextStyle(
-              color: punoNavy,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
+      location: business.position == null
+          ? business.neighborhood
+          : 'Ver ubicación',
+      trailing: business.rating == 0
+          ? const Icon(Icons.pin_drop_outlined, color: punoBlue, size: 18)
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.star_rounded,
+                  color: Color(0xFFB86B24),
+                  size: 16,
+                ),
+                Text(
+                  business.rating.toStringAsFixed(1),
+                  style: const TextStyle(
+                    color: punoNavy,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -212,7 +283,7 @@ class _ExploreCard extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(
-            width: 106,
+            width: MediaQuery.sizeOf(context).width < 420 ? 86 : 110,
             height: 120,
             child: ArtworkCard(
               colors: colors,
@@ -231,12 +302,13 @@ class _ExploreCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         title,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: punoNavy,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800,
+                          fontFamily: 'Lora',
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
@@ -250,7 +322,7 @@ class _ExploreCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     color: punoBlue,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -260,8 +332,8 @@ class _ExploreCard extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: Color(0xFF7F8DA1),
-                    fontSize: 11,
+                    color: Color(0xFF566D6C),
+                    fontSize: 12,
                     height: 1.35,
                   ),
                 ),
@@ -273,11 +345,11 @@ class _ExploreCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         location,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: Color(0xFF7F8DA1),
-                          fontSize: 11,
+                          color: Color(0xFF566D6C),
+                          fontSize: 12,
                         ),
                       ),
                     ),

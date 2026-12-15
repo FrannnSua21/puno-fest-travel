@@ -1,4 +1,4 @@
-import 'dart:math' as math;
+import 'corridor.dart';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -176,20 +176,23 @@ class FirestoreRepository {
     final snapshot = await _businesses
         .where('status', isEqualTo: 'published')
         .get();
+    final path = event.path.isNotEmpty
+        ? event.path
+        : [if (event.locationPosition != null) event.locationPosition!];
     final nearby = <({LocalBusiness business, double distance})>[];
     for (final document in snapshot.docs) {
       final data = document.data();
       final position = data['location'];
-      final distance = event.locationPosition != null && position is GeoPoint
-          ? _distanceInKilometers(event.locationPosition!, position)
+      final distance = position is GeoPoint
+          ? distanceToRoute(position, path) / 1000
           : double.infinity;
-      if (event.businessIds.contains(document.id) || distance <= 10) {
+      if (event.businessIds.contains(document.id) || distance <= .5) {
         nearby.add((
           business: LocalBusiness.fromFirestore(
             document.id,
             data,
             distanceFromEvent: distance.isFinite
-                ? '${distance.toStringAsFixed(1)} km del evento'
+                ? '${distance.toStringAsFixed(1)} km del recorrido'
                 : 'Asociado al evento',
           ),
           distance: distance,
@@ -199,23 +202,6 @@ class FirestoreRepository {
     nearby.sort((a, b) => a.distance.compareTo(b.distance));
     return nearby.map((item) => item.business).toList(growable: false);
   }
-
-  double _distanceInKilometers(GeoPoint from, GeoPoint to) {
-    const earthRadiusKm = 6371.0;
-    final latitudeDelta = _radians(to.latitude - from.latitude);
-    final longitudeDelta = _radians(to.longitude - from.longitude);
-    final fromLatitude = _radians(from.latitude);
-    final toLatitude = _radians(to.latitude);
-    final haversine =
-        math.pow(math.sin(latitudeDelta / 2), 2) +
-        math.cos(fromLatitude) *
-            math.cos(toLatitude) *
-            math.pow(math.sin(longitudeDelta / 2), 2);
-    final boundedHaversine = haversine.clamp(0.0, 1.0);
-    return earthRadiusKm * 2 * math.asin(math.sqrt(boundedHaversine));
-  }
-
-  double _radians(double degrees) => degrees * math.pi / 180;
 
   Stream<Set<String>> watchFavorites() => _firestore
       .collection('users')
@@ -348,6 +334,47 @@ class FirestoreRepository {
     }
     await batch.commit();
     return reference.id;
+  }
+
+  Future<void> replaceRoute(
+    String eventId,
+    List<EventRouteInput> points,
+  ) async {
+    if (points.length < 2 || points.length > 400) {
+      throw ArgumentError('Recorrido inválido');
+    }
+    final ref = _events.doc(eventId);
+    final collection = ref.collection('routePoints');
+    final previous = await collection
+        .orderBy('order')
+        .get(const GetOptions(source: Source.server));
+    if (previous.docs.length > 490) {
+      throw StateError('Recorrido demasiado extenso');
+    }
+    final batch = _firestore.batch();
+    for (int i = 0; i < points.length; i++) {
+      final point = points[i];
+      batch.set(
+        i < previous.docs.length
+            ? previous.docs[i].reference
+            : collection.doc(),
+        {
+          'order': i + 1,
+          'name': point.name,
+          'position': point.position,
+          'instructions': point.instructions,
+        },
+      );
+    }
+    for (final extra in previous.docs.skip(points.length)) {
+      batch.delete(extra.reference);
+    }
+    batch.update(ref, {
+      'location.position': points.first.position,
+      'status': 'draft',
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+    await batch.commit();
   }
 
   Future<void> updateEventStatus(String eventId, String status) async {

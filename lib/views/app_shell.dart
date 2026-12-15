@@ -7,21 +7,32 @@ import '../models/festival.dart';
 import '../models/local_business.dart';
 import '../models/tourist_place.dart';
 import '../services/auth_service.dart';
+import '../services/puno_fest_service.dart';
+import '../services/corridor.dart';
 import '../services/firestore_repository.dart';
 import '../theme/app_colors.dart';
+import '../widgets/lake_scene.dart';
 import 'festival_detail_view.dart';
 import 'festivals_view.dart';
 import 'home_view.dart';
+import 'community.dart';
+import '../services/demo_catalog.dart';
 import 'map_view.dart';
 import 'management_view.dart';
 import 'places_view.dart';
 import 'profile_view.dart';
 
 class AppShell extends StatefulWidget {
-  const AppShell({super.key, required this.user, required this.authService});
+  const AppShell({
+    super.key,
+    required this.user,
+    this.onLogin,
+    required this.authService,
+  });
 
   final AppUser user;
   final AuthService authService;
+  final VoidCallback? onLogin;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -29,10 +40,49 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   final _repository = FirestoreRepository();
+  late final _events = _repository.watchPublishedEvents();
+  late final _places = _repository.watchPublishedPlaces();
+  late final _businesses = _repository.watchPublishedBusinesses();
   int _selectedIndex = 0;
   Festival? _activeFestival;
+  DemoMember? _member;
+  final _collections = {for (final m in members) m: m.saved.toSet()};
+  Set<String> get _demoFavorites => _collections[_member] ?? const <String>{};
+  void _community() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (ctx) => Community(
+          active: _member,
+          open: (f) {
+            Navigator.pop(ctx);
+            _openFestival(f);
+          },
+          select: (m) => setState(() {
+            _member = m;
+            _selectedIndex = 4;
+          }),
+        ),
+      ),
+    );
+  }
 
   void _toggleFavorite(String id, Set<String> favorites) {
+    if (widget.onLogin != null && _member != null) {
+      setState(() {
+        final saved = _collections[_member]!;
+        if (!saved.add(id)) saved.remove(id);
+      });
+      return;
+    }
+    if (widget.onLogin != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Inicia sesión desde Perfil para guardar favoritos.'),
+        ),
+      );
+      return;
+    }
     unawaited(
       _repository.toggleFavorite(id, save: !favorites.contains(id)).catchError((
         Object error,
@@ -49,13 +99,28 @@ class _AppShellState extends State<AppShell> {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => StreamBuilder<Set<String>>(
-          stream: _repository.watchFavorites(),
+          stream: widget.onLogin == null ? _repository.watchFavorites() : null,
           builder: (context, favoriteSnapshot) => FestivalDetailView(
             festival: festival,
-            isFavorite: favoriteSnapshot.data?.contains(festival.id) ?? false,
+            isFavorite: (favoriteSnapshot.data ?? _demoFavorites).contains(
+              festival.id,
+            ),
             onFavorite: () =>
                 _toggleFavorite(festival.id, favoriteSnapshot.data ?? const {}),
-            businessesFuture: _repository.getBusinessesForEvent(festival),
+            businessesFuture: DemoCatalog.events.contains(festival)
+                ? Future.value(DemoCatalog.nearby(festival))
+                : PunoFestService.festivals.contains(festival)
+                ? Future.value(
+                    <LocalBusiness>[
+                          ...PunoFestService.businesses,
+                          ...DemoCatalog.nearby(festival),
+                        ]
+                        .where(
+                          (item) => item.relatedEventIds.contains(festival.id),
+                        )
+                        .toList(),
+                  )
+                : _repository.getBusinessesForEvent(festival),
             onShowRoute: () {
               setState(() => _selectedIndex = 2);
               Navigator.of(context).pop();
@@ -78,33 +143,106 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<List<Festival>>(
-      stream: _repository.watchPublishedEvents(),
+      stream: _events,
       builder: (context, eventSnapshot) {
         return StreamBuilder<List<LocalBusiness>>(
-          stream: _repository.watchPublishedBusinesses(),
+          stream: _businesses,
           builder: (context, businessSnapshot) {
             return StreamBuilder<List<TouristPlace>>(
-              stream: _repository.watchPublishedPlaces(),
+              stream: _places,
               builder: (context, placesSnapshot) {
                 return StreamBuilder<Set<String>>(
-                  stream: _repository.watchFavorites(),
+                  stream: widget.onLogin == null
+                      ? _repository.watchFavorites()
+                      : null,
                   builder: (context, favoriteSnapshot) {
-                    final events = eventSnapshot.data ?? const <Festival>[];
-                    final businesses =
-                        businessSnapshot.data ?? const <LocalBusiness>[];
-                    final places =
-                        placesSnapshot.data ?? const <TouristPlace>[];
-                    final favorites = favoriteSnapshot.data ?? const <String>{};
+                    final unavailable =
+                        eventSnapshot.hasError ||
+                        businessSnapshot.hasError ||
+                        placesSnapshot.hasError;
+                    final demo =
+                        widget.onLogin != null &&
+                        (eventSnapshot.hasError ||
+                            eventSnapshot.hasData &&
+                                eventSnapshot.data!.isEmpty);
+                    final published = eventSnapshot.data ?? const <Festival>[];
+                    final events = <Festival>[
+                      ...published,
+                      for (final guide in PunoFestService.festivals)
+                        if (!published.any(
+                          (e) =>
+                              e.id == guide.id ||
+                              e.name.trim().toLowerCase() ==
+                                  guide.name.toLowerCase(),
+                        ))
+                          guide,
+                      if (widget.onLogin != null) ...DemoCatalog.events,
+                    ];
+                    final businesses = <LocalBusiness>[
+                      ...?businessSnapshot.data,
+                      if (widget.onLogin != null) ...[
+                        for (final b in [
+                          ...PunoFestService.businesses,
+                          ...DemoCatalog.directory,
+                        ])
+                          if (!(businessSnapshot.data ?? []).any(
+                            (real) => real.id == b.id || real.name == b.name,
+                          ))
+                            b,
+                      ],
+                    ];
+                    final places = <TouristPlace>[
+                      ...?placesSnapshot.data,
+                      if (widget.onLogin != null) ...[
+                        for (final p in [
+                          ...PunoFestService.places,
+                          ...DemoCatalog.places,
+                        ])
+                          if (!(placesSnapshot.data ?? []).any(
+                            (real) => real.id == p.id || real.name == p.name,
+                          ))
+                            p,
+                      ],
+                    ];
+                    final favorites = favoriteSnapshot.data ?? _demoFavorites;
                     final active =
                         _activeFestival ??
                         (events.isEmpty ? _emptyFestival : events.first);
 
                     return Scaffold(
+                      appBar: widget.onLogin != null
+                          ? AppBar(
+                              toolbarHeight: 30,
+                              backgroundColor: punoMist,
+                              centerTitle: true,
+                              title: Text(
+                                unavailable
+                                    ? 'Catálogo no disponible · Datos de ejemplo'
+                                    : 'Exploración · Agenda y perfiles de demostración',
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  color: punoBlue,
+                                ),
+                              ),
+                            )
+                          : null,
                       body: IndexedStack(
                         index: _selectedIndex,
                         children: [
                           HomeView(
-                            user: widget.user,
+                            user: _member == null
+                                ? widget.user
+                                : AppUser(
+                                    uid: '',
+                                    name: _member!.name.split(' ').first,
+                                    email: '',
+                                    role: AppRole.tourist,
+                                  ),
+                            onCommunity: widget.onLogin != null
+                                ? _community
+                                : null,
                             events: events,
                             places: places,
                             favorites: favorites,
@@ -112,7 +250,9 @@ class _AppShellState extends State<AppShell> {
                             onOpenFestival: _openFestival,
                             onNavigate: (index) =>
                                 setState(() => _selectedIndex = index),
-                            error: eventSnapshot.hasError
+                            error: demo
+                                ? null
+                                : eventSnapshot.hasError
                                 ? _errorMessage(eventSnapshot.error!)
                                 : placesSnapshot.hasError
                                 ? _errorMessage(placesSnapshot.error!)
@@ -123,31 +263,129 @@ class _AppShellState extends State<AppShell> {
                             favorites: favorites,
                             onFavorite: (id) => _toggleFavorite(id, favorites),
                             onOpenFestival: _openFestival,
-                            error: eventSnapshot.hasError
+                            error: demo
+                                ? null
+                                : eventSnapshot.hasError
                                 ? _errorMessage(eventSnapshot.error!)
                                 : null,
                           ),
-                          MapView(festival: active, events: events),
+                          if (_selectedIndex == 2)
+                            MapView(
+                              festival: active,
+                              events: events,
+                              extras: [
+                                for (final item in businesses)
+                                  if (item.position != null &&
+                                      !item.id.startsWith('osm-'))
+                                    RoutePOI(
+                                      item.name,
+                                      item.type == BusinessType.restaurante
+                                          ? POIKind.food
+                                          : POIKind.hotel,
+                                      item.position!,
+                                      info: item.address,
+                                    ),
+                                for (final item in places)
+                                  if (item.position != null &&
+                                      !item.id.startsWith('osm-'))
+                                    RoutePOI(
+                                      item.name,
+                                      POIKind.culture,
+                                      item.position!,
+                                      info: item.subtitle,
+                                    ),
+                              ],
+                            )
+                          else
+                            const SizedBox.shrink(),
                           PlacesView(
                             businesses: businesses,
                             places: places,
-                            error: businessSnapshot.hasError
+                            error: demo
+                                ? null
+                                : businessSnapshot.hasError
                                 ? _errorMessage(businessSnapshot.error!)
                                 : placesSnapshot.hasError
                                 ? _errorMessage(placesSnapshot.error!)
                                 : null,
                           ),
-                          ProfileView(
-                            user: widget.user,
-                            events: events,
-                            favorites: favorites,
-                            onFavorite: (id) => _toggleFavorite(id, favorites),
-                            onNavigate: (index) =>
-                                setState(() => _selectedIndex = index),
-                            onOpenFestival: _openFestival,
-                            onManage: _openManagement,
-                            onSignOut: widget.authService.signOut,
-                          ),
+                          if (widget.onLogin != null && _member != null)
+                            ProfileView(
+                              user: AppUser(
+                                uid: '',
+                                name: _member!.name,
+                                role: AppRole.tourist,
+                                email: '',
+                              ),
+                              demoLabel:
+                                  '${_member!.interest} · Desde ${_member!.since}',
+                              events: events,
+                              favorites: favorites,
+                              onFavorite: (id) =>
+                                  _toggleFavorite(id, favorites),
+                              onNavigate: (i) =>
+                                  setState(() => _selectedIndex = i),
+                              onOpenFestival: _openFestival,
+                              onManage: _community,
+                              onSignOut: () async {
+                                setState(() => _member = null);
+                              },
+                            )
+                          else if (widget.onLogin != null)
+                            Center(
+                              child: SingleChildScrollView(
+                                padding: const EdgeInsets.all(22),
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    maxWidth: 440,
+                                  ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      ClipRRect(
+                                        borderRadius: BorderRadius.circular(22),
+                                        child: const SizedBox(
+                                          height: 152,
+                                          width: double.infinity,
+                                          child: LakeScene(),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 24),
+                                      CommunityPreview(show: _community),
+                                      const SizedBox(height: 12),
+                                      const Text('Tu perfil', style: editorial),
+                                      const SizedBox(height: 8),
+                                      const Text(
+                                        'Guarda tus festividades favoritas y solicita acceso para organizar un evento.',
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(color: punoMuted),
+                                      ),
+                                      const SizedBox(height: 24),
+                                      FilledButton.icon(
+                                        onPressed: widget.onLogin,
+                                        icon: const Icon(Icons.person_outline),
+                                        label: const Text(
+                                          'Iniciar sesión o crear cuenta',
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            )
+                          else
+                            ProfileView(
+                              user: widget.user,
+                              events: events,
+                              favorites: favorites,
+                              onFavorite: (id) =>
+                                  _toggleFavorite(id, favorites),
+                              onNavigate: (index) =>
+                                  setState(() => _selectedIndex = index),
+                              onOpenFestival: _openFestival,
+                              onManage: _openManagement,
+                              onSignOut: widget.authService.signOut,
+                            ),
                         ],
                       ),
                       bottomNavigationBar: NavigationBar(

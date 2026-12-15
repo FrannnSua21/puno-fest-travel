@@ -23,8 +23,10 @@ class SectionHeading extends StatelessWidget {
             title,
             style: const TextStyle(
               color: punoNavy,
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
+              fontFamily: 'Lora',
+              letterSpacing: -.3,
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),

@@ -34,7 +34,7 @@ class FestivalTile extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .22),
+              color: punoNavy.withValues(alpha: .82),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
@@ -51,12 +51,14 @@ class FestivalTile extends StatelessWidget {
     );
     final title = Text(
       festival.name,
-      maxLines: 1,
+      maxLines: compact ? 1 : 2,
       overflow: TextOverflow.ellipsis,
-      style: const TextStyle(
+      style: TextStyle(
         color: punoNavy,
-        fontSize: 15,
-        fontWeight: FontWeight.w800,
+        fontSize: compact ? 16 : 18,
+        fontFamily: 'Lora',
+        height: 1.25,
+        fontWeight: FontWeight.w700,
       ),
     );
 
@@ -99,9 +101,10 @@ class FestivalTile extends StatelessWidget {
                 )
               : Row(
                   children: [
-                    Expanded(child: artwork),
+                    Expanded(flex: 4, child: artwork),
                     const SizedBox(width: 14),
                     Expanded(
+                      flex: 6,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -146,11 +149,14 @@ class _FavoriteButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       onPressed: onTap,
+      style: IconButton.styleFrom(
+        backgroundColor: Colors.white.withValues(alpha: .94),
+      ),
       visualDensity: VisualDensity.compact,
       tooltip: isFavorite ? 'Quitar de favoritos' : 'Guardar en favoritos',
       icon: Icon(
         isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-        color: isFavorite ? const Color(0xFFE96174) : punoNavy,
+        color: isFavorite ? const Color(0xFFB24339) : punoNavy,
         size: 20,
       ),
     );
@@ -174,7 +180,7 @@ class _Metadata extends StatelessWidget {
             text,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: Color(0xFF718096), fontSize: 12),
+            style: const TextStyle(color: Color(0xFF566D6C), fontSize: 12),
           ),
         ),
       ],

@@ -9,6 +9,7 @@ class ProfileView extends StatelessWidget {
   const ProfileView({
     super.key,
     required this.user,
+    this.demoLabel,
     required this.events,
     required this.favorites,
     required this.onFavorite,
@@ -19,6 +20,7 @@ class ProfileView extends StatelessWidget {
   });
 
   final AppUser user;
+  final String? demoLabel;
   final List<Festival> events;
   final Set<String> favorites;
   final ValueChanged<String> onFavorite;
@@ -41,8 +43,10 @@ class ProfileView extends StatelessWidget {
             'Mi perfil',
             style: TextStyle(
               color: punoNavy,
-              fontSize: 26,
-              fontWeight: FontWeight.w900,
+              fontFamily: 'Lora',
+              letterSpacing: -.45,
+              fontSize: 28,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 17),
@@ -56,7 +60,7 @@ class ProfileView extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 29,
-                  backgroundColor: Color(0xFFE5F1FF),
+                  backgroundColor: Color(0xFFE3F0EB),
                   backgroundImage: user.photoUrl == null
                       ? null
                       : NetworkImage(user.photoUrl!),
@@ -68,24 +72,31 @@ class ProfileView extends StatelessWidget {
                         )
                       : null,
                 ),
-                SizedBox(width: 14),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      user.name,
-                      style: TextStyle(
-                        color: punoNavy,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        user.name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: punoNavy,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      user.role.label,
-                      style: TextStyle(color: Color(0xFF7F8DA1), fontSize: 12),
-                    ),
-                  ],
+                      SizedBox(height: 4),
+                      Text(
+                        demoLabel ?? user.role.label,
+                        style: TextStyle(
+                          color: Color(0xFF566D6C),
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -101,10 +112,12 @@ class ProfileView extends StatelessWidget {
                   : Icons.dashboard_customize_outlined,
             ),
             label: Text(
-              user.role == AppRole.admin
+              demoLabel != null
+                  ? 'Cambiar perfil de ejemplo'
+                  : user.role == AppRole.admin
                   ? 'Panel de administración'
                   : user.role == AppRole.tourist
-                  ? 'Solicitar rol de organizador o negocio'
+                  ? 'Registrar organizador, empresa o comparsa'
                   : 'Panel de gestión',
             ),
           ),
@@ -114,7 +127,9 @@ class ProfileView extends StatelessWidget {
               await onSignOut();
             },
             icon: const Icon(Icons.logout_rounded),
-            label: const Text('Cerrar sesión'),
+            label: Text(
+              demoLabel != null ? 'Volver a invitado' : 'Cerrar sesión',
+            ),
           ),
           const SizedBox(height: 22),
           Row(
@@ -124,14 +139,15 @@ class ProfileView extends StatelessWidget {
                   'Mis favoritos',
                   style: TextStyle(
                     color: punoNavy,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
+                    fontFamily: 'Lora',
+                    fontSize: 19,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
               Text(
                 '${savedFestivals.length} guardados',
-                style: const TextStyle(color: Color(0xFF7F8DA1), fontSize: 12),
+                style: const TextStyle(color: Color(0xFF566D6C), fontSize: 12),
               ),
             ],
           ),
@@ -162,7 +178,7 @@ class ProfileView extends StatelessWidget {
                   const Text(
                     'Guarda una festividad para encontrarla aquí.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Color(0xFF7F8DA1), fontSize: 12),
+                    style: TextStyle(color: Color(0xFF566D6C), fontSize: 12),
                   ),
                   TextButton(
                     onPressed: () => onNavigate(1),
@@ -188,7 +204,7 @@ class ProfileView extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFFE8F2FF),
+              color: const Color(0xFFE3F0EB),
               borderRadius: BorderRadius.circular(18),
             ),
             child: const Row(

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'lake_scene.dart';
+import '../theme/app_colors.dart';
+
 class ArtworkCard extends StatelessWidget {
   const ArtworkCard({
     super.key,
@@ -18,63 +21,53 @@ class ArtworkCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: height,
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: colors,
-        ),
-      ),
-      child: Stack(
-        children: [
-          if (imageUrl != null && imageUrl!.isNotEmpty)
-            Positioned.fill(
-              child: Image.network(
+    final variant = icon == Icons.local_fire_department_rounded
+        ? 1
+        : icon == Icons.nightlight_round
+        ? 2
+        : icon == Icons.school_rounded
+        ? 3
+        : icon == Icons.celebration_rounded
+        ? 4
+        : 0;
+    final service =
+        height <= 90 || (height == 120 && icon != Icons.sailing_rounded);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: SizedBox(
+        height: height,
+        width: double.infinity,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (service)
+              ColoredBox(
+                color: Color.lerp(colors.first, punoBackground, .83)!,
+                child: Icon(icon, color: punoBlue, size: height * .35),
+              )
+            else
+              LakeScene(variant: variant),
+            if (imageUrl != null && imageUrl!.isNotEmpty)
+              Image.network(
                 imageUrl!,
                 fit: BoxFit.cover,
+                webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
                 errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
-            ),
-          Positioned(
-            right: -24,
-            top: -50,
-            child: _Circle(size: height * 1.15, opacity: .14),
-          ),
-          Positioned(
-            right: height * .15,
-            bottom: -height * .6,
-            child: _Circle(size: height * .9, opacity: .16),
-          ),
-          Positioned(
-            right: 24,
-            bottom: 12,
-            child: Icon(icon, size: height * .56, color: Colors.white24),
-          ),
-          if (child != null) Positioned.fill(child: child!),
-        ],
-      ),
-    );
-  }
-}
-
-class _Circle extends StatelessWidget {
-  const _Circle({required this.size, required this.opacity});
-
-  final double size;
-  final double opacity;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: Colors.white.withValues(alpha: opacity),
+            if (child != null) ...[
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Colors.transparent, Color(0x55102E32)],
+                  ),
+                ),
+              ),
+              child!,
+            ],
+          ],
+        ),
       ),
     );
   }

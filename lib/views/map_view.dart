@@ -1,18 +1,50 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
+import 'route_canvas.dart';
+import 'route_explorer.dart';
+import '../services/corridor.dart';
+import '../services/firestore_repository.dart';
+
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import '../models/festival.dart';
 import '../theme/app_colors.dart';
+
+Uri festivalMapUrl(List<LatLng> points, LatLng target) {
+  String pair(LatLng p) => '${p.latitude},${p.longitude}';
+  return walkingMapUrl(points.map(pair).toList(), pair(target));
+}
+
+Uri walkingMapUrl(List<String> points, String fallback) {
+  if (points.length < 2) {
+    return Uri.https('www.google.com', '/maps/search/', {
+      'api': '1',
+      'query': points.isEmpty ? fallback : points.first,
+    });
+  }
+  return Uri.https('www.google.com', '/maps/dir/', {
+    'api': '1',
+    'origin': points.first,
+    'destination': points.last,
+    'travelmode': 'walking',
+    if (points.length > 2)
+      'waypoints': points.sublist(1, points.length - 1).join('|'),
+  });
+}
 
 class MapView extends StatefulWidget {
   const MapView({
     super.key,
     required this.festival,
     required this.events,
+    this.extras = const [],
     this.mapBuilder,
   });
 
+  final List<RoutePOI> extras;
   final Festival festival;
   final List<Festival> events;
   final Widget Function(Set<Marker> markers, Set<Polyline> polylines)?
@@ -26,6 +58,29 @@ class _MapViewState extends State<MapView> {
   static const _puno = LatLng(-15.8402, -70.0281);
 
   GoogleMapController? _controller;
+  bool _embedded = false;
+  @override
+  void initState() {
+    super.initState();
+    if (!kIsWeb &&
+        defaultTargetPlatform == TargetPlatform.android &&
+        widget.mapBuilder == null) {
+      _checkMaps();
+    }
+  }
+
+  Future<void> _checkMaps() async {
+    try {
+      final ready = await const MethodChannel('punofest/maps')
+          .invokeMethod<bool>('configured');
+      if (mounted && ready == true) setState(() => _embedded = true);
+    } on PlatformException {
+      return;
+    } on MissingPluginException {
+      return;
+    }
+  }
+
   late String _selectedEventId = widget.festival.id;
 
   Festival get _selectedFestival {
@@ -38,30 +93,19 @@ class _MapViewState extends State<MapView> {
 
   List<LatLng> get _routeCoordinates {
     final event = _selectedFestival;
-    final routePoints = event.routePoints
-        .where((point) => point.position != null)
-        .map((point) => _requiredLatLng(point.position!))
-        .toList(growable: false);
-    if (routePoints.isNotEmpty) return routePoints;
-    return event.activities
-        .where((activity) => activity.position != null)
-        .map((activity) => _requiredLatLng(activity.position!))
-        .toList(growable: false);
+    return event.path.map(_requiredLatLng).toList();
   }
 
   @override
   void didUpdateWidget(covariant MapView oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.festival.id != oldWidget.festival.id) {
+      _selectedEventId = widget.festival.id;
+    }
     if (!widget.events.any((event) => event.id == _selectedEventId) &&
         widget.events.isNotEmpty) {
       _selectedEventId = widget.events.first.id;
     }
-  }
-
-  @override
-  void dispose() {
-    _controller?.dispose();
-    super.dispose();
   }
 
   @override
@@ -77,7 +121,7 @@ class _MapViewState extends State<MapView> {
             Polyline(
               polylineId: PolylineId('route-${event.id}'),
               points: coordinates,
-              color: punoBlue,
+              color: const Color(0xFF2266BB),
               width: 5,
               geodesic: true,
             ),
@@ -85,23 +129,25 @@ class _MapViewState extends State<MapView> {
         : const <Polyline>{};
     final map =
         widget.mapBuilder?.call(markers, polylines) ??
-        GoogleMap(
-          key: ValueKey('google-map-${event.id}'),
-          initialCameraPosition: CameraPosition(
-            target: cameraTarget,
-            zoom: coordinates.isEmpty ? 14 : 15,
-          ),
-          onMapCreated: (controller) {
-            _controller = controller;
-            _focusRoute();
-          },
-          markers: markers,
-          polylines: polylines,
-          myLocationButtonEnabled: false,
-          mapToolbarEnabled: true,
-          zoomControlsEnabled: true,
-          compassEnabled: true,
-        );
+        (!_embedded
+            ? null
+            : GoogleMap(
+                key: ValueKey('google-map-${event.id}'),
+                initialCameraPosition: CameraPosition(
+                  target: cameraTarget,
+                  zoom: coordinates.isEmpty ? 14 : 15,
+                ),
+                onMapCreated: (controller) {
+                  _controller = controller;
+                  _focusRoute();
+                },
+                markers: markers,
+                polylines: polylines,
+                myLocationButtonEnabled: false,
+                mapToolbarEnabled: true,
+                zoomControlsEnabled: true,
+                compassEnabled: true,
+              ));
     final stops = event.routePoints.isNotEmpty
         ? event.routePoints
               .map(
@@ -115,66 +161,179 @@ class _MapViewState extends State<MapView> {
               .toList(growable: false)
         : event.activities;
 
+    final short =
+        MediaQuery.sizeOf(context).height < 610 && widget.mapBuilder == null;
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+        padding: EdgeInsets.fromLTRB(14, short ? 3 : 16, 14, 24),
         children: [
-          const Text(
-            'Mapa y recorridos',
-            style: TextStyle(
-              color: punoNavy,
-              fontSize: 26,
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-          const SizedBox(height: 4),
-          const Text(
-            'Explora el recorrido sobre el mapa de calles de Google Maps.',
-            style: TextStyle(color: Color(0xFF7F8DA1)),
-          ),
-          const SizedBox(height: 15),
-          DropdownButtonFormField<String>(
-            key: ValueKey(_selectedEventId),
-            initialValue: event.id.isEmpty ? null : event.id,
-            decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.celebration_rounded),
-              filled: true,
-              fillColor: Colors.white,
-              contentPadding: const EdgeInsets.symmetric(vertical: 8),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(15),
-                borderSide: BorderSide.none,
+          if (!short) ...[
+            const Text(
+              'Mapa y recorridos',
+              style: TextStyle(
+                color: punoNavy,
+                fontFamily: 'Lora',
+                letterSpacing: -.45,
+                fontSize: 28,
+                fontWeight: FontWeight.w700,
               ),
             ),
-            hint: const Text('Selecciona un evento'),
-            items: [
-              for (final item in widget.events)
-                DropdownMenuItem(value: item.id, child: Text(item.name)),
+            const SizedBox(height: 4),
+            const Text(
+              'A · Partida      B · Llegada      Línea azul · Recorrido',
+              style: TextStyle(color: Color(0xFF566D6C)),
+            ),
+            const SizedBox(height: 15),
+          ],
+          Row(
+            children: [
+              Expanded(
+                child: DropdownButtonFormField<String>(
+                  key: ValueKey(_selectedEventId),
+                  isExpanded: true,
+                  initialValue: event.id.isEmpty ? null : event.id,
+                  decoration: InputDecoration(
+                    prefixIcon: const Icon(Icons.celebration_rounded),
+                    filled: true,
+                    fillColor: Colors.white,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(15),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                  hint: const Text('Selecciona un evento'),
+                  items: [
+                    for (final item in widget.events)
+                      DropdownMenuItem(
+                        value: item.id,
+                        child: Text(item.name, overflow: TextOverflow.ellipsis),
+                      ),
+                  ],
+                  onChanged: (id) {
+                    if (id == null) return;
+                    setState(() => _selectedEventId = id);
+                  },
+                ),
+              ),
+              if (event.id == 'parada-universitaria')
+                TextButton.icon(
+                  icon: const Icon(Icons.map_outlined),
+                  label: const Text('Croquis'),
+                  onPressed: () => showDialog<void>(
+                    context: context,
+                    builder: (ctx) => Dialog.fullscreen(
+                      child: Scaffold(
+                        appBar: AppBar(title: const Text('Croquis de la UNA')),
+                        body: Center(
+                          child: InteractiveViewer(
+                            maxScale: 6,
+                            child: Image.asset(
+                              'assets/parada-una.png',
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
             ],
-            onChanged: (id) {
-              if (id == null) return;
-              setState(() => _selectedEventId = id);
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (mounted) _focusRoute();
-              });
-            },
           ),
-          const SizedBox(height: 14),
-          SizedBox(
-            height: 360,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(24),
-              child: map,
+          SizedBox(height: short ? 3 : 12),
+          if (widget.mapBuilder == null &&
+              (event.path.isNotEmpty || event.locationPosition != null))
+            RouteExplorer(
+              key: ValueKey(event.id),
+              path: event.path.isNotEmpty
+                  ? event.path
+                  : [event.locationPosition!],
+              extras: widget.extras,
+              note: event.routeNote,
             ),
-          ),
-          if (coordinates.isEmpty)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
-              child: Text(
-                'Este evento no tiene coordenadas de recorrido. El mapa muestra el centro de Puno.',
-                style: TextStyle(color: Color(0xFF7F8DA1), fontSize: 11),
+          if (map != null)
+            SizedBox(
+              height: 360,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(24),
+                child: map,
               ),
             ),
+          if (event.id.isNotEmpty) ...[
+            if (kIsWeb)
+              FilledButton.icon(
+                onPressed: () => showGooglePlace(
+                  context,
+                  coordinates.isNotEmpty || event.locationPosition != null
+                      ? '${cameraTarget.latitude},${cameraTarget.longitude}'
+                      : '${event.location}, Puno, Perú',
+                ),
+                icon: const Icon(Icons.location_on_outlined),
+                label: const Text('Ver ubicación en Google Maps'),
+              ),
+            if (coordinates.isEmpty)
+              const Text(
+                'Sin trazo geográfico. Consulta las paradas por nombre.',
+              ),
+            OutlinedButton.icon(
+              onPressed: () async {
+                final draft = await Navigator.push<List<EventRouteInput>>(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => TraceEditor(
+                      initial: [
+                        for (final stop in stops)
+                          if (stop.position != null)
+                            EventRouteInput(
+                              name: stop.location,
+                              position: stop.position!,
+                            ),
+                      ],
+                      center: GeoPoint(
+                        cameraTarget.latitude,
+                        cameraTarget.longitude,
+                      ),
+                    ),
+                  ),
+                );
+                if (draft != null && context.mounted) {
+                  await showDialog<void>(
+                    context: context,
+                    builder: (ctx) => Dialog.fullscreen(
+                      child: Scaffold(
+                        appBar: AppBar(
+                          title: const Text('Vista previa · Sin publicar'),
+                        ),
+                        body: RouteExplorer(
+                          full: true,
+                          extras: widget.extras,
+                          path: draft.map((p) => p.position).toList(),
+                        ),
+                      ),
+                    ),
+                  );
+                }
+              },
+              icon: const Icon(Icons.gesture),
+              label: const Text('Probar un trazo sin publicar'),
+            ),
+            if (kIsWeb && stops.isNotEmpty)
+              Wrap(
+                spacing: 6,
+                children: [
+                  for (int i = 0; i < stops.length; i++)
+                    ActionChip(
+                      label: Text('${i + 1} · ${stops[i].location}'),
+                      onPressed: () => showGooglePlace(
+                        context,
+                        stops[i].position == null
+                            ? '${stops[i].location}, Puno, Perú'
+                            : '${stops[i].position!.latitude},${stops[i].position!.longitude}',
+                      ),
+                    ),
+                ],
+              ),
+          ],
           const SizedBox(height: 18),
           Row(
             children: [
@@ -183,8 +342,9 @@ class _MapViewState extends State<MapView> {
                   'Puntos del recorrido',
                   style: TextStyle(
                     color: punoNavy,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
+                    fontFamily: 'Lora',
+                    fontSize: 19,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
@@ -202,7 +362,7 @@ class _MapViewState extends State<MapView> {
           if (stops.isEmpty)
             const Text(
               'Este evento todavía no tiene puntos de recorrido registrados.',
-              style: TextStyle(color: Color(0xFF7F8DA1), fontSize: 11),
+              style: TextStyle(color: Color(0xFF566D6C), fontSize: 11),
             ),
           for (var index = 0; index < stops.length; index++)
             _RouteStop(
@@ -345,7 +505,7 @@ class _RouteStop extends StatelessWidget {
                     style: const TextStyle(
                       color: punoBlue,
                       fontSize: 12,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
@@ -384,7 +544,7 @@ class _RouteStop extends StatelessWidget {
                         Text(
                           activity.location,
                           style: const TextStyle(
-                            color: Color(0xFF7F8DA1),
+                            color: Color(0xFF566D6C),
                             fontSize: 12,
                           ),
                         ),
@@ -397,7 +557,7 @@ class _RouteStop extends StatelessWidget {
                       style: const TextStyle(
                         color: punoBlue,
                         fontSize: 12,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                 ],

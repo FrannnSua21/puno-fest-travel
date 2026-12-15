@@ -66,7 +66,7 @@ class _FestivalDetailViewState extends State<FestivalDetailView> {
                     _isFavorite
                         ? Icons.favorite_rounded
                         : Icons.favorite_border_rounded,
-                    color: _isFavorite ? Colors.pinkAccent : punoNavy,
+                    color: _isFavorite ? const Color(0xFFB24339) : punoNavy,
                   ),
                 ),
               ],
@@ -89,7 +89,7 @@ class _FestivalDetailViewState extends State<FestivalDetailView> {
                           style: const TextStyle(
                             color: Colors.white,
                             letterSpacing: 1.4,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -100,8 +100,10 @@ class _FestivalDetailViewState extends State<FestivalDetailView> {
                     festival.name,
                     style: const TextStyle(
                       color: punoNavy,
-                      fontSize: 26,
-                      fontWeight: FontWeight.w900,
+                      fontFamily: 'Lora',
+                      letterSpacing: -.45,
+                      fontSize: 28,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -118,7 +120,7 @@ class _FestivalDetailViewState extends State<FestivalDetailView> {
                   Text(
                     festival.description,
                     style: const TextStyle(
-                      color: Color(0xFF607086),
+                      color: Color(0xFF496564),
                       height: 1.55,
                       fontSize: 14,
                     ),
@@ -128,8 +130,9 @@ class _FestivalDetailViewState extends State<FestivalDetailView> {
                     'Actividades destacadas',
                     style: TextStyle(
                       color: punoNavy,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
+                      fontFamily: 'Lora',
+                      fontSize: 19,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -156,7 +159,7 @@ class _FestivalDetailViewState extends State<FestivalDetailView> {
                   const Text(
                     'La cercanía se calcula con las ubicaciones registradas. Confirma los datos con cada negocio.',
                     style: TextStyle(
-                      color: Color(0xFF7F8DA1),
+                      color: Color(0xFF566D6C),
                       fontSize: 11,
                       height: 1.4,
                     ),
@@ -238,14 +241,15 @@ class _BusinessSection extends StatelessWidget {
           title,
           style: const TextStyle(
             color: punoNavy,
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
+            fontFamily: 'Lora',
+            fontSize: 19,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 3),
         Text(
           subtitle,
-          style: const TextStyle(color: Color(0xFF7F8DA1), fontSize: 12),
+          style: const TextStyle(color: Color(0xFF566D6C), fontSize: 12),
         ),
         const SizedBox(height: 10),
         if (businesses.isEmpty)
@@ -258,7 +262,7 @@ class _BusinessSection extends StatelessWidget {
             ),
             child: const Text(
               'Aún no hay negocios asociados a este evento.',
-              style: TextStyle(color: Color(0xFF718096), fontSize: 12),
+              style: TextStyle(color: Color(0xFF566D6C), fontSize: 12),
             ),
           )
         else
@@ -322,7 +326,7 @@ class _BusinessCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: punoNavy,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       const SizedBox(height: 3),
@@ -331,27 +335,29 @@ class _BusinessCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: Color(0xFF718096),
+                          color: Color(0xFF566D6C),
                           fontSize: 11,
                         ),
                       ),
                       const SizedBox(height: 6),
                       Row(
                         children: [
-                          const Icon(
-                            Icons.star_rounded,
-                            color: Color(0xFFFFB648),
-                            size: 15,
-                          ),
-                          Text(
-                            ' ${business.rating.toStringAsFixed(1)}',
-                            style: const TextStyle(
-                              color: punoNavy,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
+                          if (business.rating > 0) ...[
+                            const Icon(
+                              Icons.star_rounded,
+                              color: Color(0xFFB86B24),
+                              size: 15,
                             ),
-                          ),
-                          const SizedBox(width: 8),
+                            Text(
+                              ' ${business.rating.toStringAsFixed(1)}',
+                              style: const TextStyle(
+                                color: punoNavy,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                          ],
                           const Icon(
                             Icons.directions_walk_rounded,
                             color: punoBlue,
@@ -363,7 +369,7 @@ class _BusinessCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                color: Color(0xFF718096),
+                                color: Color(0xFF566D6C),
                                 fontSize: 11,
                               ),
                             ),
@@ -419,7 +425,7 @@ class _BusinessDetailsSheet extends StatelessWidget {
                   width: 42,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFCBD4DE),
+                    color: const Color(0xFFDBE4DF),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -437,18 +443,18 @@ class _BusinessDetailsSheet extends StatelessWidget {
                 style: const TextStyle(
                   color: punoNavy,
                   fontSize: 22,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 4),
               Text(
                 business.category,
-                style: const TextStyle(color: Color(0xFF718096)),
+                style: const TextStyle(color: Color(0xFF566D6C)),
               ),
               const SizedBox(height: 12),
               Text(
                 business.description,
-                style: const TextStyle(color: Color(0xFF607086), height: 1.5),
+                style: const TextStyle(color: Color(0xFF496564), height: 1.5),
               ),
               const SizedBox(height: 16),
               _BusinessInfoRow(
@@ -503,7 +509,7 @@ class _BusinessInfoRow extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: const TextStyle(color: Color(0xFF52657D), fontSize: 13),
+            style: const TextStyle(color: Color(0xFF496564), fontSize: 13),
           ),
         ),
       ],
@@ -523,7 +529,7 @@ class _InfoRow extends StatelessWidget {
       children: [
         Icon(icon, size: 18, color: punoBlue),
         const SizedBox(width: 8),
-        Text(text, style: const TextStyle(color: Color(0xFF718096))),
+        Text(text, style: const TextStyle(color: Color(0xFF566D6C))),
       ],
     );
   }
@@ -555,7 +561,7 @@ class _ActivityTile extends StatelessWidget {
               activity.time,
               style: const TextStyle(
                 color: punoBlue,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 fontSize: 12,
               ),
             ),
@@ -576,7 +582,7 @@ class _ActivityTile extends StatelessWidget {
                 Text(
                   activity.location,
                   style: const TextStyle(
-                    color: Color(0xFF7F8DA1),
+                    color: Color(0xFF566D6C),
                     fontSize: 12,
                   ),
                 ),

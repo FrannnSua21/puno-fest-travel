@@ -4,6 +4,29 @@ import 'package:flutter/material.dart';
 import '../models/app_user.dart';
 import '../services/firestore_repository.dart';
 import '../theme/app_colors.dart';
+import 'route_canvas.dart';
+import 'map_view.dart';
+
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:http/http.dart' as http;
+
+bool validCover(String input) {
+  final uri = Uri.tryParse(input.trim());
+  return uri != null &&
+      uri.scheme == 'https' &&
+      uri.host == 'i.ibb.co' &&
+      uri.userInfo.isEmpty &&
+      !uri.hasPort &&
+      uri.pathSegments.length >= 2 &&
+      RegExp(
+        r'\.(png|jpe?g|webp|gif|avif)$',
+        caseSensitive: false,
+      ).hasMatch(uri.path);
+}
 
 class ManagementView extends StatelessWidget {
   const ManagementView({
@@ -61,6 +84,8 @@ class _RoleRequestPanelState extends State<_RoleRequestPanel> {
   final _organization = TextEditingController();
   final _notes = TextEditingController();
   AppRole _role = AppRole.organizer;
+  String _kind = 'Persona natural';
+  late final _request = widget.repository.watchRoleRequest();
   bool _busy = false;
 
   @override
@@ -75,7 +100,7 @@ class _RoleRequestPanelState extends State<_RoleRequestPanel> {
     title: 'Solicitar rol de organizador o negocio',
     subtitle: 'Un administrador revisará tu solicitud. Hasta su aprobación, tu cuenta seguirá como turista.',
     child: StreamBuilder<Map<String, dynamic>?>(
-      stream: widget.repository.watchRoleRequest(),
+      stream: _request,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return _LoadError(message: _friendlyError(snapshot.error!));
@@ -120,10 +145,34 @@ class _RoleRequestPanelState extends State<_RoleRequestPanel> {
               },
             ),
             const SizedBox(height: 10),
+            if (_role == AppRole.organizer)
+              DropdownButtonFormField<String>(
+                isExpanded: true,
+                initialValue: _kind,
+                decoration: const InputDecoration(
+                  labelText: 'Quién organiza el recorrido',
+                ),
+                items: [
+                  for (final kind in [
+                    'Persona natural',
+                    'Empresa organizadora',
+                    'Comité de festividad',
+                    'Comparsa o asociación',
+                  ])
+                    DropdownMenuItem(value: kind, child: Text(kind)),
+                ],
+                onChanged: (s) {
+                  if (s != null) setState(() => _kind = s);
+                },
+              ),
             TextField(
               controller: _organization,
-              decoration: const InputDecoration(
-                labelText: 'Nombre de la comparsa o negocio',
+              decoration: InputDecoration(
+                labelText: _role == AppRole.business
+                    ? 'Nombre comercial'
+                    : _kind == 'Persona natural'
+                    ? 'Nombre completo'
+                    : 'Nombre de la organización',
               ),
             ),
             const SizedBox(height: 10),
@@ -131,7 +180,7 @@ class _RoleRequestPanelState extends State<_RoleRequestPanel> {
               controller: _notes,
               maxLines: 3,
               decoration: const InputDecoration(
-                labelText: 'Información adicional',
+                labelText: 'Festividad o servicio y tu responsabilidad',
               ),
             ),
             const SizedBox(height: 12),
@@ -147,7 +196,7 @@ class _RoleRequestPanelState extends State<_RoleRequestPanel> {
 
   Future<void> _submit() async {
     if (_organization.text.trim().isEmpty) {
-      _notify(context, 'Escribe el nombre de la comparsa o negocio.');
+      _notify(context, 'Indica tu nombre o el de tu organización.');
       return;
     }
     setState(() => _busy = true);
@@ -155,7 +204,9 @@ class _RoleRequestPanelState extends State<_RoleRequestPanel> {
       await widget.repository.requestRole(
         role: _role,
         organizationName: _organization.text,
-        notes: _notes.text,
+        notes: _role == AppRole.organizer
+            ? '$_kind · Responsable: ${widget.user.name} · ${_notes.text.trim()}'
+            : _notes.text,
       );
       if (!mounted) return;
       _notify(context, 'Solicitud enviada para revisión.');
@@ -179,23 +230,20 @@ class _EventManagementPanel extends StatelessWidget {
     subtitle: user.role == AppRole.admin
         ? 'Revisa borradores y publica los eventos verificados.'
         : 'Crea el evento, agrega actividades y puntos de recorrido, y envíalo a revisión.',
-    action: user.role == AppRole.admin
-        ? null
-        : FilledButton.icon(
-            onPressed: () async {
-              final created = await Navigator.of(context).push<bool>(
-                MaterialPageRoute(
-                  builder: (_) =>
-                      _EventEditor(user: user, repository: repository),
-                ),
-              );
-              if (created == true && context.mounted) {
-                _notify(context, 'Borrador del evento creado.');
-              }
-            },
-            icon: const Icon(Icons.add_rounded),
-            label: const Text('Crear evento'),
+    action: FilledButton.icon(
+      onPressed: () async {
+        final created = await Navigator.of(context).push<bool>(
+          MaterialPageRoute(
+            builder: (_) => _EventEditor(user: user, repository: repository),
           ),
+        );
+        if (created == true && context.mounted) {
+          _notify(context, 'Borrador del evento creado.');
+        }
+      },
+      icon: const Icon(Icons.add_rounded),
+      label: const Text('Crear evento'),
+    ),
     child: StreamBuilder(
       stream: repository.watchManageableEvents(user),
       builder: (context, snapshot) {
@@ -215,6 +263,51 @@ class _EventManagementPanel extends StatelessWidget {
                 subtitle: '${event.date} · ${event.location}',
                 status: event.status,
                 actions: [
+                  TextButton(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => Scaffold(
+                          appBar: AppBar(title: Text(event.name)),
+                          body: MapView(festival: event, events: [event]),
+                        ),
+                      ),
+                    ),
+                    child: const Text('Ver recorrido'),
+                  ),
+                  if (event.status == 'draft' || event.status == 'rejected')
+                    TextButton(
+                      onPressed: () async {
+                        final route =
+                            await Navigator.push<List<EventRouteInput>>(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => TraceEditor(
+                                  initial: [
+                                    for (final p in event.routePoints)
+                                      if (p.position != null)
+                                        EventRouteInput(
+                                          name: p.name,
+                                          position: p.position!,
+                                          instructions: p.instructions,
+                                        ),
+                                  ],
+                                  center:
+                                      event.locationPosition ??
+                                      const GeoPoint(-15.8402, -70.0281),
+                                ),
+                              ),
+                            );
+                        if (route != null && context.mounted) {
+                          await _runAction(
+                            context,
+                            () => repository.replaceRoute(event.id, route),
+                            'Recorrido actualizado en el borrador.',
+                          );
+                        }
+                      },
+                      child: const Text('Editar recorrido'),
+                    ),
                   if (user.role == AppRole.organizer &&
                       (event.status == 'draft' || event.status == 'rejected'))
                     TextButton(
@@ -269,18 +362,15 @@ class _BusinessManagementPanel extends StatelessWidget {
     subtitle: user.role == AppRole.admin
         ? 'Aprueba solo fichas cuyos datos y ubicación hayan sido verificados.'
         : 'Las fichas nuevas quedan pendientes hasta que el administrador las apruebe.',
-    action: user.role == AppRole.admin
-        ? null
-        : FilledButton.icon(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) =>
-                    _BusinessEditor(user: user, repository: repository),
-              ),
-            ),
-            icon: const Icon(Icons.add_business_rounded),
-            label: const Text('Crear ficha'),
-          ),
+    action: FilledButton.icon(
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => _BusinessEditor(user: user, repository: repository),
+        ),
+      ),
+      icon: const Icon(Icons.add_business_rounded),
+      label: const Text('Crear ficha'),
+    ),
     child: StreamBuilder(
       stream: repository.watchBusinessApplications(user: user),
       builder: (context, snapshot) {
@@ -491,8 +581,75 @@ class _EventEditorState extends State<_EventEditor> {
   final _latitude = TextEditingController(text: '-15.8402');
   final _longitude = TextEditingController(text: '-70.0281');
   final _image = TextEditingController();
-  final _activities = TextEditingController();
-  final _route = TextEditingController();
+  final _activities = <EventActivityInput>[];
+  List<EventRouteInput> _points = [];
+  Uint8List? _photo;
+  Future<void> _choose() async {
+    try {
+      final file = await ImagePicker().pickImage(source: ImageSource.gallery);
+      if (file == null || !mounted) return;
+      if (await file.length() > 8388608) {
+        if (mounted) _notify(context, 'Máximo 8 MB.');
+        return;
+      }
+      final bytes = await file.readAsBytes();
+      if (mounted) {
+        setState(() {
+          _photo = bytes;
+          _image.clear();
+        });
+      }
+    } catch (_) {
+      if (mounted) _notify(context, 'No se pudo leer la imagen.');
+    }
+  }
+
+  Future<bool> _upload() async {
+    if (_image.text.isNotEmpty) return true;
+    try {
+      final token = await FirebaseAuth.instance.currentUser?.getIdToken();
+      if (token == null) throw StateError('session');
+      const target = String.fromEnvironment(
+        'COVER_ENDPOINT',
+        defaultValue: 'http://127.0.0.1:53822/cover',
+      );
+      final response = await http
+          .post(
+            Uri.parse(target),
+            headers: {
+              'Authorization': 'Bearer $token',
+              'Content-Type': 'application/octet-stream',
+            },
+            body: _photo!,
+          )
+          .timeout(const Duration(seconds: 65));
+      if (response.statusCode != 201) {
+        if (mounted) {
+          _notify(context, switch (response.statusCode) {
+            403 => 'Tu cuenta debe ser organizadora o administradora.',
+            415 => 'Elige una imagen JPG, PNG o WebP.',
+            429 => 'Espera un minuto antes de reintentar.',
+            _ => 'ImgBB no respondió. Vuelve a intentarlo.',
+          });
+        }
+        return false;
+      }
+      final url = jsonDecode(response.body)['url'] as String;
+      if (!validCover(url)) throw const FormatException();
+      if (!mounted) return false;
+      _image.text = url;
+      return true;
+    } catch (_) {
+      if (mounted) {
+        _notify(
+          context,
+          'No se pudo subir la portada. Verifica el servidor de imágenes.',
+        );
+      }
+      return false;
+    }
+  }
+
   DateTime? _startsAt;
   DateTime? _endsAt;
   bool _busy = false;
@@ -507,8 +664,6 @@ class _EventEditorState extends State<_EventEditor> {
       _latitude,
       _longitude,
       _image,
-      _activities,
-      _route,
     ]) {
       controller.dispose();
     }
@@ -527,14 +682,91 @@ class _EventEditorState extends State<_EventEditor> {
           _text(_description, 'Descripción', maxLines: 3),
           _text(_category, 'Categoría'),
           _text(_location, 'Lugar principal'),
-          Row(
-            children: [
-              Expanded(child: _text(_latitude, 'Latitud')),
-              const SizedBox(width: 10),
-              Expanded(child: _text(_longitude, 'Longitud')),
-            ],
+          OutlinedButton.icon(
+            icon: const Icon(Icons.gesture),
+            label: Text(
+              _points.isEmpty
+                  ? 'Trazar recorrido en el mapa'
+                  : 'Editar recorrido · ${_points.length} puntos',
+            ),
+            onPressed: () async {
+              final result = await Navigator.push<List<EventRouteInput>>(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => TraceEditor(
+                    initial: _points,
+                    center: const GeoPoint(-15.8402, -70.0281),
+                  ),
+                ),
+              );
+              if (result != null && mounted) {
+                setState(() {
+                  _points = result;
+                  _latitude.text = result.first.position.latitude.toString();
+                  _longitude.text = result.first.position.longitude.toString();
+                });
+              }
+            },
           ),
-          _text(_image, 'URL directa de portada (opcional)', required: false),
+          if (_points.isNotEmpty) ...[
+            SizedBox(
+              height: 185,
+              child: RouteCanvas(
+                key: ObjectKey(_points),
+                center: _points.first.position,
+                points: _points.map((e) => e.position).toList(),
+              ),
+            ),
+            Text('${_points.first.name} → ${_points.last.name}'),
+          ] else
+            ExpansionTile(
+              title: const Text('Ubicación fija sin recorrido'),
+              children: [
+                _text(_latitude, 'Latitud'),
+                _text(_longitude, 'Longitud'),
+              ],
+            ),
+          FormField<bool>(
+            validator: (_) => _photo == null ? 'Selecciona una portada.' : null,
+            builder: (field) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.add_photo_alternate_outlined),
+                  onPressed: _busy
+                      ? null
+                      : () async {
+                          await _choose();
+                          if (field.mounted) field.didChange(_photo != null);
+                        },
+                  label: Text(
+                    _photo == null
+                        ? 'Seleccionar foto de portada'
+                        : 'Cambiar foto',
+                  ),
+                ),
+                if (_photo != null)
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: Image.memory(
+                      _photo!,
+                      height: 175,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) =>
+                          const Text('Formato no compatible'),
+                    ),
+                  ),
+                const Text(
+                  'JPG, PNG o WebP · Máximo 8 MB. Al guardar, la imagen se subirá a ImgBB y será accesible con su enlace, incluso si el evento es un borrador.',
+                ),
+                if (field.hasError)
+                  Text(
+                    field.errorText!,
+                    style: const TextStyle(color: Colors.red),
+                  ),
+              ],
+            ),
+          ),
           const SizedBox(height: 8),
           _dateButton('Inicio del evento', _startsAt, (value) {
             setState(() => _startsAt = value);
@@ -544,30 +776,26 @@ class _EventEditorState extends State<_EventEditor> {
           }),
           const SizedBox(height: 16),
           const Text(
-            'Actividades: una por línea con formato '
-            'título | lugar | latitud | longitud | HH:mm',
+            'Programa de la festividad',
+            style: TextStyle(fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: 6),
-          TextField(
-            controller: _activities,
-            minLines: 3,
-            maxLines: 6,
-            decoration: const InputDecoration(
-              hintText: 'Pasacalle | Jr. Lima | -15.8402 | -70.0281 | 11:00',
+          for (final item in _activities)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(item.title),
+              subtitle: Text(
+                '${item.locationName} · ${item.startsAt.toString().substring(0, 16)}',
+              ),
+              trailing: IconButton(
+                tooltip: 'Quitar actividad',
+                onPressed: () => setState(() => _activities.remove(item)),
+                icon: const Icon(Icons.close),
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
-          const Text(
-            'Recorrido: un punto por línea con formato nombre | latitud | longitud',
-          ),
-          const SizedBox(height: 6),
-          TextField(
-            controller: _route,
-            minLines: 3,
-            maxLines: 6,
-            decoration: const InputDecoration(
-              hintText: 'Plaza de Armas | -15.8402 | -70.0281',
-            ),
+          OutlinedButton.icon(
+            onPressed: _addActivity,
+            icon: const Icon(Icons.event_available),
+            label: const Text('Añadir actividad'),
           ),
           const SizedBox(height: 20),
           FilledButton(
@@ -616,7 +844,7 @@ class _EventEditorState extends State<_EventEditor> {
           context: context,
           initialTime: TimeOfDay.fromDateTime(value ?? now),
         );
-        if (time == null) return;
+        if (time == null || !mounted) return;
         onSelected(
           DateTime(date.year, date.month, date.day, time.hour, time.minute),
         );
@@ -632,7 +860,9 @@ class _EventEditorState extends State<_EventEditor> {
 
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
-    if (_startsAt == null || _endsAt == null || _startsAt!.isAfter(_endsAt!)) {
+    if (_startsAt == null ||
+        _endsAt == null ||
+        !_startsAt!.isBefore(_endsAt!)) {
       _notify(context, 'Selecciona fechas válidas para el evento.');
       return;
     }
@@ -643,9 +873,24 @@ class _EventEditorState extends State<_EventEditor> {
       return;
     }
     try {
-      final activities = _parseActivities();
-      final points = _parseRoute();
+      final activities = [..._activities]
+        ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+      if (activities.any(
+        (a) => a.startsAt.isBefore(_startsAt!) || a.startsAt.isAfter(_endsAt!),
+      )) {
+        _notify(
+          context,
+          'Revisa las actividades fuera de las fechas de la festividad.',
+        );
+        return;
+      }
+      final points = _points;
+      if (points.length + activities.length > 490) {
+        _notify(context, 'Reduce el total de actividades y puntos a 490.');
+        return;
+      }
       setState(() => _busy = true);
+      if (!await _upload() || !mounted) return;
       await widget.repository.createEvent(
         user: widget.user,
         name: _name.text,
@@ -667,61 +912,94 @@ class _EventEditorState extends State<_EventEditor> {
     }
   }
 
-  List<EventActivityInput> _parseActivities() {
-    final lines = _activities.text
-        .split('\n')
-        .map((line) => line.trim())
-        .where((line) => line.isNotEmpty);
-    return lines.map(_parseActivity).toList();
-  }
-
-  EventActivityInput _parseActivity(String line) {
-    final parts = line.split('|').map((part) => part.trim()).toList();
-    if (parts.length != 5) throw const FormatException('activity');
-    final latitude = double.tryParse(parts[2]);
-    final longitude = double.tryParse(parts[3]);
-    final time = parts[4].split(':');
-    if (!_validCoordinates(latitude, longitude) ||
-        time.length != 2 ||
-        int.tryParse(time[0]) == null ||
-        int.tryParse(time[1]) == null ||
-        int.parse(time[0]) > 23 ||
-        int.parse(time[1]) > 59) {
-      throw const FormatException('activity');
+  Future<void> _addActivity() async {
+    final start = _startsAt, end = _endsAt;
+    if (start == null || end == null || !start.isBefore(end)) {
+      _notify(context, 'Elige primero las fechas de la festividad.');
+      return;
     }
-    return EventActivityInput(
-      title: parts[0],
-      locationName: parts[1],
-      startsAt: DateTime(
-        _startsAt!.year,
-        _startsAt!.month,
-        _startsAt!.day,
-        int.parse(time[0]),
-        int.parse(time[1]),
+    final lat = double.tryParse(_latitude.text),
+        lng = double.tryParse(_longitude.text);
+    if (!_validCoordinates(lat, lng) || _location.text.trim().isEmpty) {
+      _notify(context, 'Completa el lugar principal.');
+      return;
+    }
+    final locations = [
+      EventRouteInput(
+        name: _location.text.trim(),
+        position: GeoPoint(lat!, lng!),
       ),
-      position: GeoPoint(latitude!, longitude!),
+      ..._points,
+    ];
+    var title = '';
+    var selected = 0;
+    var date = start;
+    final item = await showDialog<EventActivityInput>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, update) => AlertDialog(
+          title: const Text('Nueva actividad'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  decoration: const InputDecoration(labelText: 'Actividad'),
+                  onChanged: (v) => update(() => title = v.trim()),
+                ),
+                DropdownButtonFormField<int>(
+                  initialValue: 0,
+                  isExpanded: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Lugar o parada',
+                  ),
+                  items: [
+                    for (int i = 0; i < locations.length; i++)
+                      DropdownMenuItem(
+                        value: i,
+                        child: Text(
+                          i == 0
+                              ? locations[i].name
+                              : '$i · ${locations[i].name}',
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                  ],
+                  onChanged: (v) => update(() => selected = v ?? 0),
+                ),
+                _dateButton('Fecha y hora', date, (value) {
+                  if (ctx.mounted) update(() => date = value);
+                }),
+                if (date.isBefore(start) || date.isAfter(end))
+                  const Text('Elige una hora dentro de la festividad.'),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed:
+                  title.isEmpty || date.isBefore(start) || date.isAfter(end)
+                  ? null
+                  : () => Navigator.pop(
+                      ctx,
+                      EventActivityInput(
+                        title: title,
+                        locationName: locations[selected].name,
+                        position: locations[selected].position,
+                        startsAt: date,
+                      ),
+                    ),
+              child: const Text('Añadir'),
+            ),
+          ],
+        ),
+      ),
     );
-  }
-
-  List<EventRouteInput> _parseRoute() {
-    final lines = _route.text
-        .split('\n')
-        .map((line) => line.trim())
-        .where((line) => line.isNotEmpty);
-    return lines.map(_parseRoutePoint).toList();
-  }
-
-  EventRouteInput _parseRoutePoint(String line) {
-    final parts = line.split('|').map((part) => part.trim()).toList();
-    final latitude = parts.length > 1 ? double.tryParse(parts[1]) : null;
-    final longitude = parts.length > 2 ? double.tryParse(parts[2]) : null;
-    if (parts.length != 3 || !_validCoordinates(latitude, longitude)) {
-      throw const FormatException('route');
-    }
-    return EventRouteInput(
-      name: parts[0],
-      position: GeoPoint(latitude!, longitude!),
-    );
+    if (item != null && mounted) setState(() => _activities.add(item));
   }
 }
 
@@ -1018,14 +1296,15 @@ class _Panel extends StatelessWidget {
           title,
           style: const TextStyle(
             color: punoNavy,
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
+            fontFamily: 'Lora',
+            fontSize: 19,
+            fontWeight: FontWeight.w700,
           ),
         ),
         const SizedBox(height: 4),
         Text(
           subtitle,
-          style: const TextStyle(color: Color(0xFF718096), fontSize: 12),
+          style: const TextStyle(color: Color(0xFF566D6C), fontSize: 12),
         ),
         if (action != null) ...[const SizedBox(height: 12), action!],
         const SizedBox(height: 12),
@@ -1076,7 +1355,7 @@ class _DocumentCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           subtitle,
-          style: const TextStyle(color: Color(0xFF718096), fontSize: 12),
+          style: const TextStyle(color: Color(0xFF566D6C), fontSize: 12),
         ),
         if (actions.isNotEmpty)
           Wrap(alignment: WrapAlignment.end, children: actions),
@@ -1105,10 +1384,17 @@ class _StatusBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        status,
+        switch (status) {
+          'published' => 'Publicado',
+          'approved' => 'Aprobado',
+          'rejected' => 'Por corregir',
+          'draft' => 'Borrador',
+          'pending' => 'En revisión',
+          _ => status,
+        },
         style: TextStyle(
           color: color,
-          fontSize: 10,
+          fontSize: 11,
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -1126,7 +1412,7 @@ class _RequestStatus extends StatelessWidget {
     width: double.infinity,
     padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(
-      color: const Color(0xFFE8F2FF),
+      color: const Color(0xFFE3F0EB),
       borderRadius: BorderRadius.circular(14),
     ),
     child: Text(
@@ -1154,7 +1440,7 @@ class _Empty extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.all(12),
-    child: Text(message, style: const TextStyle(color: Color(0xFF718096))),
+    child: Text(message, style: const TextStyle(color: Color(0xFF566D6C))),
   );
 }
 

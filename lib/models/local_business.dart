@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 enum BusinessType { hospedaje, restaurante }
 
@@ -20,6 +21,7 @@ class LocalBusiness {
     required this.distanceFromEvent,
     required this.relatedEventIds,
     this.imageUrl,
+    this.position,
   });
 
   final String id;
@@ -38,6 +40,7 @@ class LocalBusiness {
   final String distanceFromEvent;
   final List<String> relatedEventIds;
   final String? imageUrl;
+  final GeoPoint? position;
 
   factory LocalBusiness.fromFirestore(
     String id,
@@ -51,6 +54,9 @@ class LocalBusiness {
     final neighborhood = data['address'] as String? ?? '';
     return LocalBusiness(
       id: id,
+      position: data['location'] is GeoPoint
+          ? data['location'] as GeoPoint
+          : null,
       name: data['name'] as String? ?? 'Negocio',
       neighborhood: neighborhood,
       category:

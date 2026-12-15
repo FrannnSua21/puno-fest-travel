@@ -38,6 +38,12 @@ dependencies:
   firebase_auth: ^7.0.1
   cloud_firestore: ^7.1.0
   google_maps_flutter: ^2.19.0
+  url_launcher: ^6.3.3
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+  web: ^1.1.2
+  image_picker: ^1.2.4
+  http: ^1.7.0
 
 dev_dependencies:
   flutter_test:
@@ -60,6 +66,17 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  fonts:
+    - family: DM Sans
+      fonts:
+        - asset: assets/fonts/DMSans.ttf
+    - family: Lora
+      fonts:
+        - asset: assets/fonts/Lora.ttf
+  assets:
+    - assets/parada-una.png
+    - assets/fonts/Lora-OFL.txt
+    - assets/fonts/DMSans-OFL.txt
 
   # To add assets to your application, add an assets section, like this:
   # assets:

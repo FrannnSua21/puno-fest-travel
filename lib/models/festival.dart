@@ -25,7 +25,9 @@ class FestivalActivity {
       title: data['title'] as String? ?? 'Actividad',
       location: data['locationName'] as String? ?? '',
       startsAt: startsAt is Timestamp ? startsAt.toDate() : null,
-      position: data['position'] is GeoPoint ? data['position'] as GeoPoint : null,
+      position: data['position'] is GeoPoint
+          ? data['position'] as GeoPoint
+          : null,
     );
   }
 }
@@ -49,6 +51,8 @@ class Festival {
     this.locationPosition,
     this.businessIds = const [],
     this.routePoints = const [],
+    this.geometry = const [],
+    this.routeNote = '',
   });
 
   final String id;
@@ -68,6 +72,17 @@ class Festival {
   final GeoPoint? locationPosition;
   final List<String> businessIds;
   final List<FestivalRoutePoint> routePoints;
+  final String routeNote;
+  final List<GeoPoint> geometry;
+  List<GeoPoint> get path {
+    if (geometry.isNotEmpty) return geometry;
+    final route = routePoints
+        .map((p) => p.position)
+        .whereType<GeoPoint>()
+        .toList();
+    if (route.isNotEmpty) return route;
+    return activities.map((a) => a.position).whereType<GeoPoint>().toList();
+  }
 
   factory Festival.fromFirestore(
     String id,
@@ -100,7 +115,9 @@ class Festival {
       endsAt: end is Timestamp ? end.toDate() : null,
       locationPosition: position is GeoPoint ? position : null,
       businessIds:
-          (data['businessIds'] as List<dynamic>?)?.whereType<String>().toList() ??
+          (data['businessIds'] as List<dynamic>?)
+              ?.whereType<String>()
+              .toList() ??
           const [],
       routePoints: routeData.map(FestivalRoutePoint.fromMap).toList(),
     );
@@ -137,7 +154,8 @@ String _formatEventDates(Object? start, Object? end) {
   if (startDate == null) return 'Fecha por confirmar';
   final startText =
       '${startDate.day.toString().padLeft(2, '0')}/${startDate.month.toString().padLeft(2, '0')}/${startDate.year}';
-  if (endDate == null || startDate.day == endDate.day && startDate.month == endDate.month) {
+  if (endDate == null ||
+      startDate.day == endDate.day && startDate.month == endDate.month) {
     return startText;
   }
   final endText =

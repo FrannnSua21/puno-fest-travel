@@ -19,11 +19,13 @@ class _AuthGateState extends State<AuthGate> {
   final _authService = AuthService();
   final Set<String> _profilesBeingCreated = {};
   Object? _profileError;
+  bool _guest = false;
+  late final _session = _authService.authStateChanges;
 
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<User?>(
-      stream: _authService.authStateChanges,
+      stream: _session,
       builder: (context, authSnapshot) {
         if (authSnapshot.hasError) {
           return _StartupError(message: 'No se pudo consultar la sesión.');
@@ -33,7 +35,22 @@ class _AuthGateState extends State<AuthGate> {
         }
         final firebaseUser = authSnapshot.data;
         if (firebaseUser == null) {
-          return AuthView(authService: _authService);
+          if (_guest) {
+            return AppShell(
+              user: const AppUser(
+                uid: '',
+                name: 'viajero',
+                email: '',
+                role: AppRole.tourist,
+              ),
+              authService: _authService,
+              onLogin: () => setState(() => _guest = false),
+            );
+          }
+          return AuthView(
+            authService: _authService,
+            onGuest: () => setState(() => _guest = true),
+          );
         }
 
         return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
@@ -45,8 +62,7 @@ class _AuthGateState extends State<AuthGate> {
           builder: (context, profileSnapshot) {
             if (profileSnapshot.hasError) {
               return _StartupError(
-                message:
-                    'No se pudo cargar tu perfil. Revisa las reglas de Firestore e inténtalo otra vez.',
+                message: 'No se pudo cargar tu perfil. Revisa las reglas de Firestore e inténtalo otra vez.',
                 onRetry: () => setState(() => _profileError = null),
               );
             }
@@ -55,18 +71,21 @@ class _AuthGateState extends State<AuthGate> {
             }
             final profile = profileSnapshot.data;
             if (profile == null || !profile.exists) {
-              if (_profilesBeingCreated.add(firebaseUser.uid)) {
-                _authService.ensureTouristProfile(firebaseUser).then((_) {
-                  _profilesBeingCreated.remove(firebaseUser.uid);
-                }).catchError((Object error) {
-                  _profilesBeingCreated.remove(firebaseUser.uid);
-                  if (mounted) setState(() => _profileError = error);
-                });
+              if (_profileError == null &&
+                  _profilesBeingCreated.add(firebaseUser.uid)) {
+                _authService
+                    .ensureTouristProfile(firebaseUser)
+                    .then((_) {
+                      _profilesBeingCreated.remove(firebaseUser.uid);
+                    })
+                    .catchError((Object error) {
+                      _profilesBeingCreated.remove(firebaseUser.uid);
+                      if (mounted) setState(() => _profileError = error);
+                    });
               }
               if (_profileError != null) {
                 return _StartupError(
-                  message:
-                      'No se pudo crear tu perfil. Verifica las reglas de `users/{uid}`.',
+                  message: 'No se pudo crear tu perfil. Verifica las reglas de `users/{uid}`.',
                   onRetry: () {
                     setState(() => _profileError = null);
                     _profilesBeingCreated.remove(firebaseUser.uid);
@@ -78,6 +97,7 @@ class _AuthGateState extends State<AuthGate> {
 
             final user = AppUser.fromMap(firebaseUser.uid, profile.data()!);
             return AppShell(
+              key: ValueKey(user.uid),
               user: user,
               authService: _authService,
             );

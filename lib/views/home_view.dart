@@ -4,6 +4,8 @@ import '../models/app_user.dart';
 import '../models/festival.dart';
 import '../models/tourist_place.dart';
 import '../theme/app_colors.dart';
+import '../widgets/lake_scene.dart';
+import 'community.dart';
 import '../widgets/festival_tile.dart';
 import '../widgets/section_heading.dart';
 
@@ -18,6 +20,7 @@ class HomeView extends StatefulWidget {
     required this.onOpenFestival,
     required this.onNavigate,
     this.error,
+    this.onCommunity,
   });
 
   final AppUser user;
@@ -28,6 +31,7 @@ class HomeView extends StatefulWidget {
   final ValueChanged<Festival> onOpenFestival;
   final ValueChanged<int> onNavigate;
   final String? error;
+  final VoidCallback? onCommunity;
 
   @override
   State<HomeView> createState() => _HomeViewState();
@@ -61,63 +65,34 @@ class _HomeViewState extends State<HomeView> {
         children: [
           Row(
             children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: punoBlue.withValues(alpha: .12),
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                child: const Icon(
-                  Icons.temple_buddhist_rounded,
-                  color: punoBlue,
-                ),
-              ),
-              const SizedBox(width: 11),
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'PUNO FEST',
-                      style: TextStyle(
-                        color: punoNavy,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 1.1,
-                      ),
-                    ),
-                    Text(
-                      'Tu guía cultural',
-                      style: TextStyle(color: Color(0xFF7F8DA1), fontSize: 12),
-                    ),
-                  ],
-                ),
-              ),
+              const Expanded(child: Wordmark()),
               IconButton(
                 tooltip: 'Tu perfil',
                 onPressed: () => widget.onNavigate(4),
                 icon: const Icon(
-                  Icons.notifications_none_rounded,
+                  Icons.account_circle_outlined,
                   color: punoNavy,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 16),
           Text(
             '¡Hola, ${widget.user.name}!',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               color: punoNavy,
-              fontSize: 27,
-              fontWeight: FontWeight.w900,
+              fontFamily: 'Lora',
+              letterSpacing: -.6,
+              fontSize: 29,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 5),
           const Text(
-            'Descubre la cultura que vive junto al Titicaca.',
-            style: TextStyle(color: Color(0xFF7F8DA1), fontSize: 14),
+            'Fiestas, recorridos y rincones del Titicaca.',
+            style: TextStyle(color: Color(0xFF566D6C), fontSize: 14),
           ),
           const SizedBox(height: 18),
           TextField(
@@ -141,7 +116,7 @@ class _HomeViewState extends State<HomeView> {
             const SizedBox(height: 12),
           ],
           SectionHeading(
-            title: _query.isEmpty ? 'La cultura te espera' : 'Resultados',
+            title: _query.isEmpty ? 'Festividad destacada' : 'Resultados',
             actionLabel: _query.isEmpty ? 'Ver todas' : null,
             onAction: () => widget.onNavigate(1),
           ),
@@ -158,6 +133,17 @@ class _HomeViewState extends State<HomeView> {
                   ? 'Aún no hay eventos publicados en Puno.'
                   : 'No se pudieron cargar los eventos.',
             ),
+          if (_query.isNotEmpty)
+            for (final other in festivals.skip(1))
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: FestivalTile(
+                  festival: other,
+                  isFavorite: widget.favorites.contains(other.id),
+                  onTap: () => widget.onOpenFestival(other),
+                  onFavorite: () => widget.onFavorite(other.id),
+                ),
+              ),
           if (places.isNotEmpty) ...[
             if (featured != null) const SizedBox(height: 16),
             const SectionHeading(title: 'Lugares encontrados'),
@@ -170,6 +156,10 @@ class _HomeViewState extends State<HomeView> {
               ),
           ],
           if (_query.isEmpty) ...[
+            if (widget.onCommunity != null) ...[
+              const SizedBox(height: 16),
+              CommunityPreview(show: widget.onCommunity!),
+            ],
             const SizedBox(height: 22),
             Row(
               children: [
@@ -190,7 +180,7 @@ class _HomeViewState extends State<HomeView> {
             ),
             const SizedBox(height: 20),
             SectionHeading(
-              title: 'Próximas celebraciones',
+              title: 'Más celebraciones',
               actionLabel: 'Ver todas',
               onAction: () => widget.onNavigate(1),
             ),
@@ -198,10 +188,13 @@ class _HomeViewState extends State<HomeView> {
               height: 220,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                itemCount: festivals.length,
+                itemCount: festivals.length > 1
+                    ? festivals.length - 1
+                    : festivals.length,
                 separatorBuilder: (_, _) => const SizedBox(width: 12),
                 itemBuilder: (context, index) {
-                  final festival = festivals[index];
+                  final festival =
+                      festivals[festivals.length > 1 ? index + 1 : index];
                   return FestivalTile(
                     compact: true,
                     festival: festival,
@@ -315,14 +308,14 @@ class _QuickAccess extends StatelessWidget {
                         style: const TextStyle(
                           color: punoNavy,
                           fontSize: 13,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                       Text(
                         subtitle,
                         style: const TextStyle(
-                          color: Color(0xFF7F8DA1),
-                          fontSize: 10,
+                          color: Color(0xFF566D6C),
+                          fontSize: 11,
                         ),
                       ),
                     ],
@@ -350,7 +343,7 @@ class _EmptySearch extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
       ),
-      child: Text(message, style: TextStyle(color: Color(0xFF718096))),
+      child: Text(message, style: TextStyle(color: Color(0xFF566D6C))),
     );
   }
 }

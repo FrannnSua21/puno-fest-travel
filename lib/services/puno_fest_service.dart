@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'puno_data.dart';
 import '../models/festival.dart';
 import '../models/local_business.dart';
 import '../models/tourist_place.dart';
@@ -8,6 +9,9 @@ class PunoFestService {
   static const festivals = <Festival>[
     Festival(
       id: 'candelaria',
+      geometry: candlePath,
+      routePoints: candleStops,
+      routeNote: 'Danzas originarias · Referencia de enero de 2026',
       name: 'Virgen de la Candelaria',
       date: '1–15 de febrero',
       location: 'Centro de Puno',
@@ -35,6 +39,9 @@ class PunoFestService {
     ),
     Festival(
       id: 'san-juan',
+      geometry: sanPath,
+      routePoints: sanStops,
+      routeNote: 'Propuesta por el centro de Puno · Sin confirmar',
       name: 'Fiesta de San Juan',
       date: '24 de junio',
       location: 'Región de Puno',
@@ -62,6 +69,9 @@ class PunoFestService {
     ),
     Festival(
       id: 'aniversario',
+      geometry: annivPath,
+      routePoints: annivStops,
+      routeNote: 'Recorrido ilustrativo · Sin confirmar',
       name: 'Aniversario de Puno',
       date: '4 de noviembre',
       location: 'Ciudad de Puno',
@@ -84,6 +94,37 @@ class PunoFestService {
           time: '18:00',
           title: 'Concierto de aniversario',
           location: 'Plaza de Armas',
+        ),
+      ],
+    ),
+    Festival(
+      id: 'parada-universitaria',
+      name: 'Parada Universitaria',
+      date: '21 de agosto de 2026',
+      location: 'UNA · Puno',
+      category: 'Folklore',
+      description: 'IV Festival del Folklore de la Universidad Nacional del Altiplano. El recorrido parte del entorno de la universidad, atraviesa el centro y finaliza en la avenida El Sol.',
+      icon: Icons.school_rounded,
+      colors: [Color(0xff133794), Color(0xff138EC7)],
+      geometry: unaPath,
+      routePoints: unaStops,
+      routeNote:
+          'IV Festival del Folklore · Trazado aproximado del croquis UNA',
+      activities: [
+        FestivalActivity(
+          time: 'Inicio',
+          title: 'Concentración universitaria',
+          location: 'Entorno de la UNA · Av. Floral',
+        ),
+        FestivalActivity(
+          time: 'Paso',
+          title: 'Pasacalle',
+          location: 'Jr. Lima · Parque Pino',
+        ),
+        FestivalActivity(
+          time: 'Final',
+          title: 'Llegada',
+          location: 'Jr. del Puerto y Av. El Sol',
         ),
       ],
     ),

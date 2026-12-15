@@ -26,7 +26,8 @@ class FestivalsView extends StatefulWidget {
 
 class _FestivalsViewState extends State<FestivalsView> {
   String _category = 'Todas';
-  final _categories = const ['Todas', 'Tradición', 'Cultura', 'Celebración'];
+  List<String> get _categories =>
+      {'Todas', ...widget.events.map((e) => e.category)}.toList();
 
   @override
   Widget build(BuildContext context) {
@@ -46,16 +47,18 @@ class _FestivalsViewState extends State<FestivalsView> {
               'Festividades',
               style: TextStyle(
                 color: punoNavy,
-                fontSize: 26,
-                fontWeight: FontWeight.w900,
+                fontFamily: 'Lora',
+                letterSpacing: -.45,
+                fontSize: 28,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
           const Padding(
             padding: EdgeInsets.fromLTRB(20, 0, 20, 16),
             child: Text(
-              'Tradiciones que hacen único a Puno.',
-              style: TextStyle(color: Color(0xFF7F8DA1)),
+              'Encuentra una fiesta y conoce su recorrido.',
+              style: TextStyle(color: Color(0xFF566D6C)),
             ),
           ),
           SizedBox(
@@ -102,7 +105,7 @@ class _FestivalsViewState extends State<FestivalsView> {
                             ? 'No hay festividades publicadas todavía.'
                             : 'No se pudo consultar Firestore.',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: Color(0xFF718096)),
+                        style: const TextStyle(color: Color(0xFF566D6C)),
                       ),
                     ),
                   )
